@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Call me, Arpita</title>
+<title>Are you okay, Khushi?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: light;
-    --bg1: #DDF1FF; --bg2: #FFE6EE;
-    --ink: #2D3A66; --soft: #5F6E9C;
-    --blue: #7CC4F5; --blue-d: #2F86C9; --pink: #FF8FAF; --pink-d: #D6457A; --butter: #FFF0B0; --mint: #C4F2E2; --peach: #FFDCC9; --lilac: #DCCBFF;
-    --card: #FFFFFF; --line: #BFDDF5; --green: #35B37E;
-    --focus: #2D3A66;
-    --display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+    --bg1: #F4EEFA; --bg2: #FDEEE6;
+    --ink: #33284A; --soft: #6B5F85;
+    --card: #FFFFFF; --line: #E2D6F0;
+    --me: #DCCBF7; --me-ink: #2E2150;
+    --accent: #7A55C9; --warm: #E98A6B;
+    --focus: #33284A;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
     --body: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    --hand: "Caveat", "Comic Sans MS", cursive;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -25,98 +25,62 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --bg1: #14213D; --bg2: #3A1F3F; --ink: #EAF3FF; --soft: #B6C6E8;
-      --blue-d: #7CC4F5; --pink-d: #FF8FAF; --card: #1F3059; --line: #3E5A93;
-      --butter: #5A4F22; --mint: #1F4F46; --peach: #5A3A3A; --lilac: #4C3F7E; --focus: #EAF3FF;
+      --bg1: #1A1530; --bg2: #2B1F3A; --ink: #F1EAFF; --soft: #BDB0DA;
+      --card: #292144; --line: #4A3D72; --me: #5A45A0; --me-ink: #FFFFFF;
+      --accent: #B79BFF; --warm: #FFA98C; --focus: #F1EAFF;
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg1: #14213D; --bg2: #3A1F3F; --ink: #EAF3FF; --soft: #B6C6E8;
-    --blue-d: #7CC4F5; --pink-d: #FF8FAF; --card: #1F3059; --line: #3E5A93;
-    --butter: #5A4F22; --mint: #1F4F46; --peach: #5A3A3A; --lilac: #4C3F7E; --focus: #EAF3FF;
+    --bg1: #1A1530; --bg2: #2B1F3A; --ink: #F1EAFF; --soft: #BDB0DA;
+    --card: #292144; --line: #4A3D72; --me: #5A45A0; --me-ink: #FFFFFF;
+    --accent: #B79BFF; --warm: #FFA98C; --focus: #F1EAFF;
   }
   *, *::before, *::after { box-sizing: inherit; }
   html { background: var(--bg1); scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 1.1rem; line-height: 1.7; overflow-x: hidden;
-    background: radial-gradient(circle at 10% 10%, rgba(255,255,255,.6) 0 3px, transparent 4px) 0 0/48px 48px, linear-gradient(var(--bg1), var(--bg2)) fixed; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  .fl { position: fixed; bottom: -30px; z-index: 40; pointer-events: none; font-size: 1.7rem; animation: up 4.5s ease-out forwards; }
-  @keyframes up { to { transform: translateY(-110vh) rotate(18deg); opacity: 0; } }
+  body { margin: 0; min-height: 100svh; color: var(--ink); font-family: var(--body); font-size: 1.1rem; line-height: 1.65;
+    background: linear-gradient(var(--bg1), var(--bg2)) fixed; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .wrap { max-width: 34rem; margin: 0 auto; padding: 22px 16px 64px; }
 
-  .hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px 20px 56px; }
-  .bubble { position: relative; max-width: 20rem; padding: .6rem 1.1rem; margin: 0 0 20px; background: var(--card); border: 3px solid var(--blue); border-radius: 22px; font-family: var(--hand); font-weight: 700; font-size: 1.6rem; line-height: 1.2; }
-  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -14px; width: 20px; height: 20px; margin-left: -10px; background: var(--card); border-right: 3px solid var(--blue); border-bottom: 3px solid var(--blue); transform: rotate(45deg); }
-  .phone-btn { appearance: none; background: none; border: 0; padding: 0; cursor: pointer; width: min(46vw, 180px); -webkit-tap-highlight-color: transparent; }
-  .phone-btn svg { display: block; width: 100%; height: auto; overflow: visible; animation: ring 3s ease-in-out infinite; transform-origin: 50% 90%; }
-  @keyframes ring { 0%,55%,100% { transform: rotate(0); } 60% { transform: rotate(-7deg); } 66% { transform: rotate(7deg); } 72% { transform: rotate(-6deg); } 78% { transform: rotate(5deg); } 84% { transform: rotate(0); } }
-  .waves { fill: none; stroke: var(--blue-d); stroke-width: 5; stroke-linecap: round; animation: wv 3s infinite; }
-  @keyframes wv { 0%,50% { opacity: 0; } 62% { opacity: 1; } 90%,100% { opacity: 0; } }
-  .eyebrow { margin: 1.3rem 0 0; font-family: var(--hand); font-size: 1.6rem; color: var(--pink-d); }
-  h1 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(2.1rem, 9vw, 3.8rem); line-height: 1.1; text-wrap: balance; }
-  h1 span { color: var(--blue-d); }
-  .sub { margin: .7rem auto 1.3rem; max-width: 26rem; color: var(--soft); font-size: 1.2rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-  .btn { display: inline-block; appearance: none; font: inherit; font-family: var(--display); font-weight: 600; font-size: 1.1rem; padding: .7em 1.4em; border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; background: var(--blue); color: #0E2744; box-shadow: 0 4px 0 var(--blue-d); }
-  .btn.wa { background: #8FE3B5; color: #0B3A22; box-shadow: 0 4px 0 var(--green); }
-  .btn.pk { background: var(--pink); color: #4B1235; box-shadow: 0 4px 0 var(--pink-d); }
-  .contact { display: flex; align-items: center; gap: 12px; margin: 0 auto 1.3rem; padding: .6rem .9rem; max-width: 20rem; text-align: left; background: var(--card); border: 3px solid var(--line); border-radius: 999px; }
-  .contact .av { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--peach); font-size: 1.6rem; }
-  .contact .cn { flex: 1; line-height: 1.25; }
-  .contact b { display: block; font-family: var(--display); font-weight: 600; font-size: 1.2rem; }
-  .contact i { font-style: normal; font-size: .85rem; color: var(--soft); }
-  .contact .cg { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--green); font-size: 1.2rem; }
-  .tmsg { min-height: 1.7em; margin: 1rem 0 0; font-family: var(--hand); font-weight: 700; font-size: 1.5rem; line-height: 1.3; color: var(--pink-d); }
-  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+  .top { display: flex; align-items: center; gap: 12px; padding: .5rem 0 1.2rem; border-bottom: 1.5px solid var(--line); margin-bottom: 1.4rem; }
+  .av { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 2px solid var(--line); font-size: 1.6rem; }
+  .top b { display: block; font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; }
+  .top span { font-size: .95rem; color: var(--soft); }
 
-  .section { padding: clamp(48px, 8vw, 84px) 20px; }
-  .inner { max-width: 34rem; margin: 0 auto; }
-  h2 { margin: 0 0 1rem; font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.2; text-align: center; text-wrap: balance; }
-
-  .letter { background: var(--card); border: 3px solid var(--line); border-radius: 28px; padding: 1.7rem 1.5rem; }
-  .letter .hi { font-family: var(--hand); font-weight: 700; font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; color: var(--pink-d); }
-  .letter p { margin: 0 0 1em; }
-  .letter p:last-child { margin: 0; }
-
-  .status { background: var(--card); border: 3px solid var(--blue); border-radius: 28px; padding: 1.5rem 1.4rem; }
-  .status .chips { display: grid; gap: 10px; margin: 0 0 1.1rem; }
-  .status .chip { display: flex; gap: 12px; align-items: center; padding: .6rem .9rem; border-radius: 16px; background: var(--bg1); font-family: var(--display); font-weight: 600; line-height: 1.3; }
-  .status .chip span:first-child { font-size: 1.6rem; }
-  .status .chip.ok { background: var(--mint); color: #0B3A22; }
-  :root[data-theme="dark"] .status .chip.ok { color: #D6FFEE; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .status .chip.ok { color: #D6FFEE; } }
-  .status p { margin: 0 0 .9em; }
-  .status p:last-child { margin: 0; }
-
-  .ticket { position: relative; text-align: center; background: var(--butter); border: 3px dashed var(--pink); border-radius: 22px; padding: 1.6rem 1.2rem; transform: rotate(-1.2deg); }
-  .ticket small { display: block; font-family: var(--display); letter-spacing: .2em; color: var(--pink-d); font-size: .8rem; }
-  .ticket .t { margin: .3rem 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; color: #3A2A55; }
-  :root[data-theme="dark"] .ticket .t { color: #FFF3CC; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ticket .t { color: #FFF3CC; } }
-  .ticket p { margin: .3rem 0 0; font-family: var(--hand); font-weight: 700; font-size: 1.5rem; line-height: 1.3; }
-  .stamp { display: inline-block; margin-top: .8rem; padding: 0 .7rem; border: 3px solid var(--pink-d); border-radius: 10px; color: var(--pink-d); font-family: var(--display); font-weight: 700; transform: rotate(-6deg); }
-
-  .envs { display: grid; gap: 14px; }
-  .env > button { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--ink); cursor: pointer; background: var(--card); border: 3px solid var(--line); border-radius: 22px; padding: .9rem 1.1rem; }
-  .env > button .e { font-size: 1.8rem; transition: transform .3s; }
-  .env > button[aria-expanded="true"] { border-color: var(--pink); }
-  .env > button[aria-expanded="true"] .e { transform: rotate(-12deg) scale(1.15); }
-  .panel { margin-top: 10px; padding: 1.2rem 1.2rem; border-radius: 22px; background: var(--peach); color: #4A2540; animation: in .5s ease both; }
-  :root[data-theme="dark"] .panel { color: #FFEFF5; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .panel { color: #FFEFF5; } }
-  .env:nth-child(even) .panel { background: var(--mint); }
-  .panel[hidden] { display: none; }
-  .panel p { margin: 0 0 .8em; }
-  .panel p:last-child { margin: 0; }
-  .panel .sh { font-family: var(--hand); font-weight: 700; font-size: 1.5rem; line-height: 1.35; }
-  .panel .sh span { display: block; }
+  .log { display: flex; flex-direction: column; gap: 12px; }
+  .b { max-width: 86%; padding: .75rem 1rem; border-radius: 20px; animation: in .5s ease both; overflow-wrap: anywhere; }
+  .b.r { align-self: flex-start; background: var(--card); border: 1.5px solid var(--line); border-bottom-left-radius: 6px; }
+  .b.a { align-self: flex-end; background: var(--me); color: var(--me-ink); border-bottom-right-radius: 6px; font-weight: 600; }
+  .b.big { font-family: var(--serif); font-size: 1.45rem; line-height: 1.35; }
   @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+  .typing { align-self: flex-start; display: flex; gap: 5px; padding: .85rem 1rem; background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; border-bottom-left-radius: 6px; }
+  .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--soft); animation: dot 1.1s infinite; }
+  .typing i:nth-child(2) { animation-delay: .15s; }
+  .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 0%,60%,100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
 
-  .finale { text-align: center; }
-  .finale p { margin: 0 0 1em; font-size: 1.25rem; }
-  .sign { font-family: var(--hand); font-size: 1.7rem !important; color: var(--pink-d); margin: 1.4rem 0 0 !important; line-height: 1.2; }
-  .sign strong { display: block; font-size: 2.3rem; color: var(--ink); }
+  .choices { margin: 1.4rem 0 0; display: none; }
+  .choices.show { display: block; animation: in .6s ease both; }
+  .choices p { margin: 0 0 .7rem; color: var(--soft); font-size: 1rem; text-align: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .chip { appearance: none; font: inherit; font-weight: 600; font-size: 1rem; line-height: 1.3; padding: .6em 1.1em; border-radius: 999px; cursor: pointer; background: var(--card); color: var(--ink); border: 2px solid var(--accent); }
+  .chip:hover { background: var(--me); color: var(--me-ink); }
+  .chip.soft { border-color: var(--line); color: var(--soft); }
+
+  .copybox { margin: 1.4rem 0 0; display: none; background: var(--card); border: 2px dashed var(--accent); border-radius: 20px; padding: 1.1rem 1.1rem 1.2rem; }
+  .copybox.show { display: block; animation: in .6s ease both; }
+  .copybox h2 { margin: 0 0 .3rem; font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
+  .copybox p { margin: 0 0 .8rem; color: var(--soft); font-size: 1rem; }
+  .copytxt { margin: 0 0 .9rem !important; padding: .8rem 1rem; border-radius: 14px; background: var(--bg1); color: var(--ink) !important; font-weight: 600; user-select: all; -webkit-user-select: all; }
+  .btn { appearance: none; font: inherit; font-weight: 700; padding: .65em 1.3em; border: 0; border-radius: 999px; cursor: pointer; background: var(--accent); color: #fff; }
+  :root[data-theme="dark"] .btn { color: #1A1530; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #1A1530; } }
+  .done-msg { display: inline-block; margin-left: .6rem; color: var(--soft); font-weight: 600; }
+
+  .sher { margin: 2.2rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.6; display: none; }
+  .sher.show { display: block; animation: in .8s ease both; }
+  .sher span { display: block; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
@@ -124,171 +88,120 @@
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="bubble">Feeling sad? Ring ring! 📞</div>
-  <button class="phone-btn" id="phoneBtn" type="button" aria-label="Send some hearts">
-    <svg viewBox="0 0 160 220" aria-hidden="true" focusable="false">
-      <g class="waves"><path d="M24 40q-14 18 0 40"/><path d="M10 30q-26 30 0 60"/><path d="M136 40q14 18 0 40"/><path d="M150 30q26 30 0 60"/></g>
-      <rect x="30" y="20" width="100" height="180" rx="26" fill="#FF8FAF" stroke="#D6457A" stroke-width="5"/>
-      <rect x="42" y="44" width="76" height="120" rx="14" fill="#FFF6FA"/>
-      <circle cx="64" cy="92" r="7" fill="#2D3A66"/><circle cx="96" cy="92" r="7" fill="#2D3A66"/>
-      <circle cx="66" cy="89" r="2.5" fill="#fff"/><circle cx="98" cy="89" r="2.5" fill="#fff"/>
-      <ellipse cx="54" cy="110" rx="8" ry="5" fill="#FF8FAF" opacity=".7"/><ellipse cx="106" cy="110" rx="8" ry="5" fill="#FF8FAF" opacity=".7"/>
-      <path d="M70 108q10 12 20 0" fill="none" stroke="#2D3A66" stroke-width="4" stroke-linecap="round"/>
-      <path d="M80 140c-14-9-18-16-12-22 4-4 9-2 12 3 3-5 8-7 12-3 6 6 2 13-12 22z" fill="#FF5C8A" transform="translate(0 6) scale(.9) translate(8 6)"/>
-      <circle cx="80" cy="182" r="7" fill="#fff" opacity=".8"/>
-    </svg>
-  </button>
-  <p class="eyebrow">A little something for <span data-to>Arpita</span></p>
-  <h1>Sad day? <span>Call me.</span></h1>
-  <p class="sub">Any time, any reason, or no reason at all, <span data-nick>Khushi</span>. I’ll pick up, or call you right back.</p>
-  <div class="contact" aria-hidden="true"><span class="av">🐒</span><span class="cn"><b data-from>R 🐒</b><i>mobile · always picks up for you</i></span><span class="cg">📞</span></div>
-  <div class="actions">
-    <button class="btn pk" id="callA" type="button">📞 Want to call me?</button>
+<div class="wrap">
+  <div class="top">
+    <div class="av" aria-hidden="true">🐒</div>
+    <div><b data-from>R 🐒</b><span>just checking in on you</span></div>
   </div>
-  <p class="tmsg" aria-live="polite"></p>
-</header>
 
-<main>
-  <section class="section" aria-labelledby="lt">
-    <div class="inner">
-      <h2 id="lt">A little note</h2>
-      <div class="letter">
-        <p class="hi">Dear <span data-to>Arpita</span> (my <span data-nick>Khushi</span>),</p>
-        <p>I’m really sorry we couldn’t meet. We had planned it, we were both looking forward to it, and then work called me away all of a sudden. I know how disappointing that is, because I felt it too. We live so close to each other, and still I couldn’t make it. That feels extra unfair.</p>
-        <p>The truth is, I don’t know exactly when I’ll be back next, and I hate that I can’t give you a date. But please remember one thing: our hangout is not cancelled. It’s only pending, and it’s the first thing on my list the moment I’m back. 💛</p>
-        <p>I also know you sometimes get sad, and being far away can make those days feel a little heavier. I don’t want you to carry that alone. So here’s my promise: whenever you feel low, for any reason or no reason at all, call me. You don’t have to explain anything, and you don’t have to be cheerful for me. Just call, and we’ll talk about everything, or nothing at all.</p>
-        <p>And if I ever go quiet or reply late, please don’t take it personally. It’s only because I’m buried in office work, never because you matter any less. You’re on my mind even on my busiest days.</p>
-        <p>You’re one of the kindest, funniest and most special people I know, and I’m so grateful to have you as a friend. Take care of yourself until we meet, and keep smiling for me. I’ll see you as soon as I can, I promise.</p>
-        <p class="hi">With all my love,<br><span data-from>R 🐒</span></p>
-      </div>
-    </div>
-  </section>
+  <div class="log" id="log" role="log" aria-live="polite" aria-relevant="additions"></div>
 
-  <section class="section" aria-labelledby="st">
-    <div class="inner">
-      <h2 id="st">If I’m slow to reply</h2>
-      <div class="status">
-        <div class="chips">
-          <div class="chip"><span aria-hidden="true">💼</span><span>Office day: messages may get late replies</span></div>
-          <div class="chip ok"><span aria-hidden="true">📞</span><span>Calls: always welcome, anytime</span></div>
-        </div>
-        <p>Some days I’ll be stuck at the office and might not reply to your messages right away. It never means I’m ignoring you, and it never means you don’t matter.</p>
-        <p>If you want to talk, just call me directly, anytime. If I can’t pick up, I’ll call you back the moment I’m free. 💛</p>
-      </div>
-    </div>
-  </section>
+  <div class="choices" id="choices">
+    <p>Tap whatever feels closest. There’s no wrong answer.</p>
+    <div class="chips" id="chips"></div>
+  </div>
 
-  <section class="section" aria-labelledby="tt">
-    <div class="inner">
-      <h2 id="tt">Our pending hangout</h2>
-      <div class="ticket">
-        <small>ADMIT ONE · BEST FRIEND EDITION</small>
-        <p class="t">Hangout with <span data-from>Rishab</span></p>
-        <p>Date: to be announced (soon!)<br>Valid: forever, no expiry</p>
-        <span class="stamp">PENDING</span>
-      </div>
-    </div>
-  </section>
+  <div class="copybox" id="copybox">
+    <h2>Want to tell me?</h2>
+    <p>Copy this and paste it in our chat. You can change it however you like.</p>
+    <p class="copytxt" id="copytxt"></p>
+    <button class="btn" id="copyBtn" type="button">Copy my answer</button><span class="done-msg" id="doneMsg" aria-live="polite"></span>
+  </div>
 
-  <section class="section" aria-labelledby="et">
-    <div class="inner">
-      <h2 id="et">Open when…</h2>
-      <div class="envs" id="envs">
-        <div class="env">
-          <button type="button" aria-expanded="false"><span class="e" aria-hidden="true">💌</span>Open when you’re sad</button>
-          <div class="panel" hidden>
-            <p class="sh">
-              <span>Dooriyan dosti ko kab kam kar paati hain,</span>
-              <span>Mulaqatein na hon, par yaadein toh aati hain,</span>
-              <span>Jab bhi udaasi aapko gher jaati hai,</span>
-              <span>Ek call kar dena, meri duniya wahin ruk jaati hai,</span>
-              <span>Aapki ek awaaz se meri saari thakaan chali jaati hai.</span>
-            </p>
-            <p>And I mean it. Call me. 📞</p>
-          </div>
-        </div>
-        <div class="env">
-          <button type="button" aria-expanded="false"><span class="e" aria-hidden="true">💗</span>Open when you miss me</button>
-          <div class="panel" hidden>
-            <p>I miss you too, probably more than I show. Send me a voice note or a random meme, and I’ll reply the moment I’m free.</p>
-            <p class="sh">
-              <span>Milna na ho paaye toh kya hua, dil toh paas hai,</span>
-              <span>Aapki har baat mere liye khaas hai.</span>
-            </p>
-          </div>
-        </div>
-        <div class="env">
-          <button type="button" aria-expanded="false"><span class="e" aria-hidden="true">🌧️</span>Open when you’re stressed</button>
-          <div class="panel" hidden>
-            <p>Take a slow, deep breath. You’ve handled so much already, and I’m proud of you. One thing at a time, Princess.</p>
-          </div>
-        </div>
-        <div class="env">
-          <button type="button" aria-expanded="false"><span class="e" aria-hidden="true">🌙</span>Open when you can’t sleep</button>
-          <div class="panel" hidden>
-            <p>Think about the day we finally meet and all the silly plans we’ll make. Sweet dreams, <span data-nick>Khushi</span>. 🌙</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section finale" aria-labelledby="ft">
-    <div class="inner">
-      <h2 id="ft">Remember this</h2>
-      <p>You’re never alone, even when we’re far apart. One call, and I’m right there with you.</p>
-      <div class="actions">
-        <button class="btn pk" id="callB" type="button">📞 Want to call me?</button>
-        <button class="btn" id="hearts" type="button">Send hearts 💗</button>
-      </div>
-      <p class="tmsg" aria-live="polite"></p>
-      <p class="sign">Always yours, as a friend,<strong data-from>Rishab</strong></p>
-    </div>
-  </section>
-</main>
+  <blockquote class="sher" id="sher" style="margin-inline:0">
+    <span>Kuch kehna na ho toh mat kehna, par khud ko akela mat samajhiyega,</span>
+    <span>Main sunne ke liye hu, bas itna yaad rakhiyega.</span>
+  </blockquote>
+</div>
 
 <script>
 (() => {
   // Names: change these here
-  const TO_NAME = "Arpita", NICK = "Khushi", FROM_NAME = "R 🐒"; // how she saves you in her phone
+  const TO_NAME = "Khushi", NICK = "Khushi", FROM_NAME = "R 🐒";
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('[data-to]').forEach(e => e.textContent = TO_NAME);
-  document.querySelectorAll('[data-nick]').forEach(e => e.textContent = NICK);
   document.querySelectorAll('[data-from]').forEach(e => e.textContent = FROM_NAME);
-  document.title = `Call me, ${TO_NAME}`;
+  document.title = `Are you okay, ${TO_NAME}?`;
 
+  const log = document.getElementById('log');
+  const choices = document.getElementById('choices');
+  const chipsEl = document.getElementById('chips');
+  const copybox = document.getElementById('copybox');
+  const copytxt = document.getElementById('copytxt');
+  const doneMsg = document.getElementById('doneMsg');
+  const sher = document.getElementById('sher');
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const scroll = el => el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'end' });
 
-  const em = ['💗', '🌸', '✨', '🎀', '💙', '🦋'];
-  function hearts(n) {
-    if (reduce) return;
-    for (let i = 0; i < n; i++) {
-      const s = document.createElement('span');
-      s.className = 'fl';
-      s.textContent = em[Math.floor(Math.random() * em.length)];
-      s.style.left = (4 + Math.random() * 92) + 'vw';
-      s.style.animationDelay = (Math.random() * 1) + 's';
-      s.style.animationDuration = (3.2 + Math.random() * 2.2) + 's';
-      s.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 6500);
-    }
+  function bubble(text, who, big) {
+    const d = document.createElement('div');
+    d.className = 'b ' + who + (big ? ' big' : '');
+    d.textContent = text;
+    log.appendChild(d);
+    scroll(d);
+    return d;
   }
-  document.getElementById('phoneBtn').addEventListener('click', () => hearts(8));
-  document.querySelectorAll('#callA, #callB').forEach(b => b.addEventListener('click', () => {
-    const m = b.closest('header, section').querySelector('.tmsg');
-    m.textContent = `Just open your phone and call “${FROM_NAME}”, anytime. I’ll be waiting! 💗`;
-    hearts(10);
-  }));
-  document.getElementById('hearts').addEventListener('click', () => hearts(22));
+  async function say(text, big) {
+    const t = document.createElement('div');
+    t.className = 'typing'; t.setAttribute('aria-hidden', 'true');
+    t.innerHTML = '<i></i><i></i><i></i>';
+    log.appendChild(t); scroll(t);
+    await wait(700 + Math.min(text.length * 14, 900));
+    t.remove();
+    bubble(text, 'r', big);
+    await wait(350);
+  }
 
-  document.querySelectorAll('#envs .env > button').forEach(b => b.addEventListener('click', () => {
-    const p = b.nextElementSibling, open = b.getAttribute('aria-expanded') === 'true';
-    b.setAttribute('aria-expanded', String(!open));
-    p.hidden = open;
-    if (!open) hearts(5);
-  }));
+  const options = [
+    { chip: 'Someone said something', reply: 'I’m so sorry. That must have hurt. You don’t have to tell me what they said right now. Whenever you’re ready, I’ll listen, I won’t judge, and I’m on your side.', send: 'Someone said something that hurt me. I’ll tell you about it when I’m ready.' },
+    { chip: 'It’s work or stress', reply: 'That sounds heavy. You don’t have to carry it alone. We can talk it through, or I can just distract you with silly things. Whatever you need.', send: 'It’s been a stressful time, mostly work. I could use a talk or a distraction.' },
+    { chip: 'It’s something at home', reply: 'Thank you for trusting me enough to say that. You don’t have to explain everything. Just know I’m here, and you can call me whenever it gets too much.', send: 'It’s something at home. I don’t want to go into it yet, but I’d like to talk.' },
+    { chip: 'I’m upset with you', reply: 'If I hurt you, I’m genuinely sorry. Please tell me what I did, so I can understand and make it right. I’d rather hear it from you than guess.', send: 'I’m a little upset with you. Can we talk about it?' },
+    { chip: 'I’m just low, no reason', reply: 'That’s okay. Not everything needs a reason. Sometimes a heart is just heavy. You don’t have to fix it today, and you don’t have to be okay for me.', send: 'I’m just feeling low and I don’t know why. Can you stay with me for a bit?' },
+    { chip: 'Not now, please', soft: true, reply: 'Of course, that’s completely okay. No pressure at all. I’m here whenever you want, tomorrow, next week, or at 2 am. Thank you for letting me ask.', send: 'Not right now, but thank you for asking. I’ll reach out when I’m ready.' }
+  ];
+
+  options.forEach(o => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip' + (o.soft ? ' soft' : ''); b.textContent = o.chip;
+    b.addEventListener('click', () => pick(o));
+    chipsEl.appendChild(b);
+  });
+
+  let busy = false;
+  async function pick(o) {
+    if (busy) return; busy = true;
+    copybox.classList.remove('show'); doneMsg.textContent = '';
+    bubble(o.chip, 'a');
+    await wait(500);
+    await say(o.reply);
+    copytxt.textContent = o.send;
+    copybox.classList.add('show');
+    sher.classList.add('show');
+    scroll(sher);
+    busy = false;
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const txt = copytxt.textContent;
+    try { await navigator.clipboard.writeText(txt); doneMsg.textContent = 'Copied. Paste it in our chat 🤍'; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(copytxt);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      doneMsg.textContent = 'Selected. Please copy it 🤍';
+    }
+  });
+
+  (async () => {
+    await wait(500);
+    await say(`Hey ${TO_NAME}. 🤍`, true);
+    await say('I noticed you haven’t seemed like yourself lately.');
+    await say('I don’t know what happened, and I don’t want to guess or assume anything.');
+    await say('So I’m just asking, gently: are you okay? Did someone say or do something that upset you?');
+    await say('You can tell me anything. Or nothing at all, that’s okay too.');
+    choices.classList.add('show');
+    scroll(choices);
+  })();
 })();
 </script>
 </body>
