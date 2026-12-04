@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Are you okay, Khushi?</title>
+<title>Flowers for Khushi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: light;
-    --bg1: #F4EEFA; --bg2: #FDEEE6;
-    --ink: #33284A; --soft: #6B5F85;
-    --card: #FFFFFF; --line: #E2D6F0;
-    --me: #DCCBF7; --me-ink: #2E2150;
-    --accent: #7A55C9; --warm: #E98A6B;
-    --focus: #33284A;
+    --bg1: #FFF3F6; --bg2: #E3F4EE;
+    --ink: #3A2640; --soft: #6F5B77;
+    --rose-d: #B8336A;
+    --card: rgba(255,255,255,.78); --line: #F1CFDD;
+    --water: rgba(110,185,225,.35);
+    --focus: #3A2640;
     --serif: "Fraunces", Georgia, "Times New Roman", serif;
     --body: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     box-sizing: border-box;
@@ -25,183 +25,231 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --bg1: #1A1530; --bg2: #2B1F3A; --ink: #F1EAFF; --soft: #BDB0DA;
-      --card: #292144; --line: #4A3D72; --me: #5A45A0; --me-ink: #FFFFFF;
-      --accent: #B79BFF; --warm: #FFA98C; --focus: #F1EAFF;
+      --bg1: #241329; --bg2: #10281F; --ink: #FFEFF5; --soft: #D8BFD0; --rose-d: #FF8FB4;
+      --card: rgba(255,255,255,.08); --line: #5A3A5E; --water: rgba(90,150,200,.3); --focus: #FFEFF5;
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg1: #1A1530; --bg2: #2B1F3A; --ink: #F1EAFF; --soft: #BDB0DA;
-    --card: #292144; --line: #4A3D72; --me: #5A45A0; --me-ink: #FFFFFF;
-    --accent: #B79BFF; --warm: #FFA98C; --focus: #F1EAFF;
+    --bg1: #241329; --bg2: #10281F; --ink: #FFEFF5; --soft: #D8BFD0; --rose-d: #FF8FB4;
+    --card: rgba(255,255,255,.08); --line: #5A3A5E; --water: rgba(90,150,200,.3); --focus: #FFEFF5;
   }
   *, *::before, *::after { box-sizing: inherit; }
   html { background: var(--bg1); scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
-  body { margin: 0; min-height: 100svh; color: var(--ink); font-family: var(--body); font-size: 1.1rem; line-height: 1.65;
+  body { margin: 0; min-height: 100svh; color: var(--ink); font-family: var(--body); font-size: 1.15rem; line-height: 1.75; overflow-x: hidden;
     background: linear-gradient(var(--bg1), var(--bg2)) fixed; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-  .wrap { max-width: 34rem; margin: 0 auto; padding: 22px 16px 64px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
+  .wrap { max-width: 36rem; margin: 0 auto; padding: 44px 22px 72px; text-align: center; }
 
-  .top { display: flex; align-items: center; gap: 12px; padding: .5rem 0 1.2rem; border-bottom: 1.5px solid var(--line); margin-bottom: 1.4rem; }
-  .av { width: 48px; height: 48px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 2px solid var(--line); font-size: 1.6rem; }
-  .top b { display: block; font-family: var(--serif); font-size: 1.3rem; line-height: 1.2; }
-  .top span { font-size: .95rem; color: var(--soft); }
+  .eyebrow { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--rose-d); }
+  h1 { margin: .3rem 0 1.2rem; font-family: var(--serif); font-weight: 700; font-size: clamp(2.1rem, 8.5vw, 3.4rem); line-height: 1.12; text-wrap: balance; }
+  .msg { text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 26px; padding: 1.5rem 1.4rem; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .msg + .msg { margin-top: 1.2rem; }
+  .msg p { margin: 0 0 1em; }
+  .msg p:last-child { margin: 0; }
 
-  .log { display: flex; flex-direction: column; gap: 12px; }
-  .b { max-width: 86%; padding: .75rem 1rem; border-radius: 20px; animation: in .5s ease both; overflow-wrap: anywhere; }
-  .b.r { align-self: flex-start; background: var(--card); border: 1.5px solid var(--line); border-bottom-left-radius: 6px; }
-  .b.a { align-self: flex-end; background: var(--me); color: var(--me-ink); border-bottom-right-radius: 6px; font-weight: 600; }
-  .b.big { font-family: var(--serif); font-size: 1.45rem; line-height: 1.35; }
-  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
-  .typing { align-self: flex-start; display: flex; gap: 5px; padding: .85rem 1rem; background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; border-bottom-left-radius: 6px; }
-  .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--soft); animation: dot 1.1s infinite; }
-  .typing i:nth-child(2) { animation-delay: .15s; }
-  .typing i:nth-child(3) { animation-delay: .3s; }
-  @keyframes dot { 0%,60%,100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+  .stage { position: relative; margin: -.5rem 0 2.4rem; width: min(140vw, 860px); left: 50%; transform: translateX(-50%); }
+  .garden-btn { appearance: none; background: none; border: 0; padding: 0; width: 100%; cursor: pointer; border-radius: 28px; -webkit-tap-highlight-color: transparent; }
+  .garden { display: block; width: 100%; height: auto; overflow: visible; }
+  .water { fill: var(--water); }
+  .p { transform: scale(0); transform-box: fill-box; transform-origin: 50% 100%; transition: transform 1.3s cubic-bezier(.34,1.56,.64,1) var(--d, 0s); }
+  .bloom .p { transform: scale(1); }
+  .core { transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform .9s cubic-bezier(.34,1.56,.64,1) var(--d, 1.6s); }
+  .bloom .core { transform: scale(1); }
+  .stem { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.6s ease var(--d, 0s); }
+  .bloom .stem { stroke-dashoffset: 0; }
+  .leaf { transform: scale(0); transform-box: fill-box; transform-origin: 0% 50%; transition: transform 1s cubic-bezier(.34,1.56,.64,1) var(--d, .8s); }
+  .bloom .leaf { transform: scale(1); }
+  .head { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 7s ease-in-out infinite; animation-delay: var(--s, 0s); }
+  @keyframes sway { 0%,100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.4deg); } }
+  .garden-btn:active .garden { transform: scale(.99); }
 
-  .choices { margin: 1.4rem 0 0; display: none; }
-  .choices.show { display: block; animation: in .6s ease both; }
-  .choices p { margin: 0 0 .7rem; color: var(--soft); font-size: 1rem; text-align: center; }
-  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  .chip { appearance: none; font: inherit; font-weight: 600; font-size: 1rem; line-height: 1.3; padding: .6em 1.1em; border-radius: 999px; cursor: pointer; background: var(--card); color: var(--ink); border: 2px solid var(--accent); }
-  .chip:hover { background: var(--me); color: var(--me-ink); }
-  .chip.soft { border-color: var(--line); color: var(--soft); }
+  .caption { min-height: 3.4em; margin: .6rem auto 0; max-width: 24rem; padding: 0 12px; font-family: var(--serif); font-style: italic; font-size: 1.4rem; line-height: 1.4; color: var(--rose-d); display: grid; place-items: center; text-wrap: balance; }
+  .legend { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; text-align: left; }
+  .legend li { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: .6rem 1rem; font-size: 1.05rem; line-height: 1.5; }
+  .legend b { font-family: var(--serif); }
 
-  .copybox { margin: 1.4rem 0 0; display: none; background: var(--card); border: 2px dashed var(--accent); border-radius: 20px; padding: 1.1rem 1.1rem 1.2rem; }
-  .copybox.show { display: block; animation: in .6s ease both; }
-  .copybox h2 { margin: 0 0 .3rem; font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
-  .copybox p { margin: 0 0 .8rem; color: var(--soft); font-size: 1rem; }
-  .copytxt { margin: 0 0 .9rem !important; padding: .8rem 1rem; border-radius: 14px; background: var(--bg1); color: var(--ink) !important; font-weight: 600; user-select: all; -webkit-user-select: all; }
-  .btn { appearance: none; font: inherit; font-weight: 700; padding: .65em 1.3em; border: 0; border-radius: 999px; cursor: pointer; background: var(--accent); color: #fff; }
-  :root[data-theme="dark"] .btn { color: #1A1530; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn { color: #1A1530; } }
-  .done-msg { display: inline-block; margin-left: .6rem; color: var(--soft); font-weight: 600; }
+  .fall { position: fixed; top: -30px; z-index: 40; pointer-events: none; font-size: 1.6rem; animation: fall 5s ease-in forwards; }
+  @keyframes fall { to { transform: translate(var(--dx, 30px), 110vh) rotate(260deg); opacity: .2; } }
 
-  .sher { margin: 2.2rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.6; display: none; }
-  .sher.show { display: block; animation: in .8s ease both; }
-  .sher span { display: block; }
+  .sign { margin: 2rem 0 0; color: var(--soft); }
+  .sign strong { display: block; font-family: var(--serif); font-size: 2rem; color: var(--ink); line-height: 1.3; }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .head { animation: none; }
+    *, *::before, *::after { transition-duration: .001ms !important; transition-delay: 0ms !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <div class="av" aria-hidden="true">🐒</div>
-    <div><b data-from>R 🐒</b><span>just checking in on you</span></div>
+  <div class="stage" id="stage">
+    <button class="garden-btn" id="gardenBtn" type="button" aria-label="Tap the flowers for a message">
+      <svg class="garden" viewBox="0 0 600 580" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="lotG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF6FA"/><stop offset=".55" stop-color="#FFC1D8"/><stop offset="1" stop-color="#F4659F"/></linearGradient>
+          <linearGradient id="lotG2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FFE0EC"/><stop offset="1" stop-color="#FFA9C8"/></linearGradient>
+          <linearGradient id="lilG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C8366F"/><stop offset=".4" stop-color="#F58AB1"/><stop offset="1" stop-color="#FFEAF2"/></linearGradient>
+          <linearGradient id="lilG2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E0568A"/><stop offset="1" stop-color="#FFF4F8"/></linearGradient>
+          <linearGradient id="sunG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F29A12"/><stop offset="1" stop-color="#FFD84D"/></linearGradient>
+          <radialGradient id="padG" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#5CC08A"/><stop offset="1" stop-color="#2F8A5E"/></radialGradient>
+        </defs>
+
+        <ellipse class="water" cx="300" cy="552" rx="292" ry="26"/>
+        <ellipse cx="90" cy="552" rx="58" ry="14" fill="url(#padG)"/>
+        <ellipse cx="505" cy="556" rx="62" ry="15" fill="url(#padG)"/>
+        <ellipse cx="300" cy="566" rx="46" ry="10" fill="url(#padG)"/>
+
+        <g fill="none" stroke="#3F9B6B" stroke-width="8" stroke-linecap="round">
+          <path class="stem" pathLength="100" style="--d:.2s" d="M300 548C298 450 304 330 300 222"/>
+          <path class="stem" pathLength="100" style="--d:.5s" d="M300 548C230 520 120 470 96 316"/>
+          <path class="stem" pathLength="100" style="--d:.7s" d="M300 548C370 520 480 470 504 336"/>
+        </g>
+
+        <g transform="translate(299 468) rotate(-155)"><path class="leaf" style="--d:1s" d="M0 0C24 -22 70 -22 96 0C70 22 24 22 0 0Z" fill="#4DB37E"/></g>
+        <g transform="translate(301 410) rotate(-25)"><path class="leaf" style="--d:1.1s" d="M0 0C24 -22 70 -22 96 0C70 22 24 22 0 0Z" fill="#3F9B6B"/></g>
+        <g transform="translate(200 492) rotate(-125)"><path class="leaf" style="--d:1.2s" d="M0 0C20 -18 58 -18 80 0C58 18 20 18 0 0Z" fill="#4DB37E"/></g>
+        <g transform="translate(402 494) rotate(-55)"><path class="leaf" style="--d:1.3s" d="M0 0C20 -18 58 -18 80 0C58 18 20 18 0 0Z" fill="#3F9B6B"/></g>
+
+        <g id="heads"></g>
+      </svg>
+    </button>
+    <p class="caption" id="caption" aria-live="polite">Tap the flowers 🌸</p>
   </div>
 
-  <div class="log" id="log" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <p class="eyebrow">For <span data-to>Khushi</span></p>
+  <h1>You’ve been working so hard</h1>
 
-  <div class="choices" id="choices">
-    <p>Tap whatever feels closest. There’s no wrong answer.</p>
-    <div class="chips" id="chips"></div>
+  <div class="msg">
+    <p>I see how much you’re doing: the long days, the effort you put in, and how you keep going even when you’re tired. I just wanted to say thank you for all of that, and to tell you that I’m really proud of you.</p>
+    <p>You may not say it out loud, but it matters, and it shows. Please don’t forget to rest too. You’re allowed to slow down.</p>
+    <p>And since you deserve something beautiful for all your hard work, I made those flowers above for you. 🌸</p>
   </div>
 
-  <div class="copybox" id="copybox">
-    <h2>Want to tell me?</h2>
-    <p>Copy this and paste it in our chat. You can change it however you like.</p>
-    <p class="copytxt" id="copytxt"></p>
-    <button class="btn" id="copyBtn" type="button">Copy my answer</button><span class="done-msg" id="doneMsg" aria-live="polite"></span>
+  <div class="msg">
+    <p>There’s one more thing on my mind, and I’m saying it with love, not as a complaint. For some time now, it feels like you’re not talking to me the way you used to earlier.</p>
+    <p>I don’t know what happened, and I’m not blaming you at all. Maybe you’re tired, busy, or going through something you’re not ready to share yet, and that’s completely okay.</p>
+    <p>I just miss our usual talks. You can always tell me anything, or nothing at all. I’m not going anywhere. 🤍</p>
   </div>
 
-  <blockquote class="sher" id="sher" style="margin-inline:0">
-    <span>Kuch kehna na ho toh mat kehna, par khud ko akela mat samajhiyega,</span>
-    <span>Main sunne ke liye hu, bas itna yaad rakhiyega.</span>
-  </blockquote>
+
+  <ul class="legend">
+    <li>🪷 <b>Lotus:</b> strength and calm, blooming beautifully even through muddy days</li>
+    <li>🌸 <b>Lily:</b> kindness and grace, just like you</li>
+    <li>🌻 <b>Sunflower:</b> happiness, just like your name</li>
+  </ul>
+
+  <p class="sign">Always here for you,<strong data-from>R 🐒</strong></p>
 </div>
 
 <script>
 (() => {
   // Names: change these here
-  const TO_NAME = "Khushi", NICK = "Khushi", FROM_NAME = "R 🐒";
+  const TO_NAME = "Khushi", FROM_NAME = "R 🐒";
 
+  const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-to]').forEach(e => e.textContent = TO_NAME);
   document.querySelectorAll('[data-from]').forEach(e => e.textContent = FROM_NAME);
-  document.title = `Are you okay, ${TO_NAME}?`;
+  document.title = `Flowers for ${TO_NAME}`;
 
-  const log = document.getElementById('log');
-  const choices = document.getElementById('choices');
-  const chipsEl = document.getElementById('chips');
-  const copybox = document.getElementById('copybox');
-  const copytxt = document.getElementById('copytxt');
-  const doneMsg = document.getElementById('doneMsg');
-  const sher = document.getElementById('sher');
-  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
-  const scroll = el => el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'end' });
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const petal = (parent, a, len, wid, fill, delay, stroke) => {
+    const g = el('g', { transform: `rotate(${a})` }, parent);
+    el('path', {
+      class: 'p', fill, stroke: stroke || 'rgba(150,40,90,.22)', 'stroke-width': 1.2, style: `--d:${delay}s`,
+      d: `M0 0C${-wid} ${-len * .3} ${-wid * .8} ${-len * .82} 0 ${-len}C${wid * .8} ${-len * .82} ${wid} ${-len * .3} 0 0Z`
+    }, g);
+  };
+  const heads = document.getElementById('heads');
+  const head = (x, y, sway, d0) => {
+    const outer = el('g', { transform: `translate(${x} ${y})` }, heads);
+    return el('g', { class: 'head', style: `--s:${sway}s` }, outer);
+  };
 
-  function bubble(text, who, big) {
-    const d = document.createElement('div');
-    d.className = 'b ' + who + (big ? ' big' : '');
-    d.textContent = text;
-    log.appendChild(d);
-    scroll(d);
-    return d;
-  }
-  async function say(text, big) {
-    const t = document.createElement('div');
-    t.className = 'typing'; t.setAttribute('aria-hidden', 'true');
-    t.innerHTML = '<i></i><i></i><i></i>';
-    log.appendChild(t); scroll(t);
-    await wait(700 + Math.min(text.length * 14, 900));
-    t.remove();
-    bubble(text, 'r', big);
-    await wait(350);
-  }
-
-  const options = [
-    { chip: 'Someone said something', reply: 'I’m so sorry. That must have hurt. You don’t have to tell me what they said right now. Whenever you’re ready, I’ll listen, I won’t judge, and I’m on your side.', send: 'Someone said something that hurt me. I’ll tell you about it when I’m ready.' },
-    { chip: 'It’s work or stress', reply: 'That sounds heavy. You don’t have to carry it alone. We can talk it through, or I can just distract you with silly things. Whatever you need.', send: 'It’s been a stressful time, mostly work. I could use a talk or a distraction.' },
-    { chip: 'It’s something at home', reply: 'Thank you for trusting me enough to say that. You don’t have to explain everything. Just know I’m here, and you can call me whenever it gets too much.', send: 'It’s something at home. I don’t want to go into it yet, but I’d like to talk.' },
-    { chip: 'I’m upset with you', reply: 'If I hurt you, I’m genuinely sorry. Please tell me what I did, so I can understand and make it right. I’d rather hear it from you than guess.', send: 'I’m a little upset with you. Can we talk about it?' },
-    { chip: 'I’m just low, no reason', reply: 'That’s okay. Not everything needs a reason. Sometimes a heart is just heavy. You don’t have to fix it today, and you don’t have to be okay for me.', send: 'I’m just feeling low and I don’t know why. Can you stay with me for a bit?' },
-    { chip: 'Not now, please', soft: true, reply: 'Of course, that’s completely okay. No pressure at all. I’m here whenever you want, tomorrow, next week, or at 2 am. Thank you for letting me ask.', send: 'Not right now, but thank you for asking. I’ll reach out when I’m ready.' }
-  ];
-
-  options.forEach(o => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip' + (o.soft ? ' soft' : ''); b.textContent = o.chip;
-    b.addEventListener('click', () => pick(o));
-    chipsEl.appendChild(b);
-  });
-
-  let busy = false;
-  async function pick(o) {
-    if (busy) return; busy = true;
-    copybox.classList.remove('show'); doneMsg.textContent = '';
-    bubble(o.chip, 'a');
-    await wait(500);
-    await say(o.reply);
-    copytxt.textContent = o.send;
-    copybox.classList.add('show');
-    sher.classList.add('show');
-    scroll(sher);
-    busy = false;
-  }
-
-  document.getElementById('copyBtn').addEventListener('click', async () => {
-    const txt = copytxt.textContent;
-    try { await navigator.clipboard.writeText(txt); doneMsg.textContent = 'Copied. Paste it in our chat 🤍'; }
-    catch (e) {
-      const r = document.createRange(); r.selectNodeContents(copytxt);
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      doneMsg.textContent = 'Selected. Please copy it 🤍';
+  /* Sunflower (right) */
+  {
+    const g = head(505, 300, -2, 1.5);
+    for (let i = 0; i < 18; i++) petal(g, i * 20, 84, 17, 'url(#sunG)', 1.5 + i * 0.04, 'rgba(160,90,0,.25)');
+    for (let i = 0; i < 18; i++) petal(g, i * 20 + 10, 70, 15, '#FFD84D', 2.1 + i * 0.03, 'rgba(160,90,0,.2)');
+    const c = el('g', { class: 'core', style: '--d:2.6s' }, g);
+    el('circle', { r: 38, fill: '#6B3B1A', stroke: '#4A2610', 'stroke-width': 3 }, c);
+    for (let r = 10; r <= 30; r += 10) {
+      const n = Math.round(r / 3.2);
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2 + r;
+        el('circle', { cx: (Math.cos(a) * r).toFixed(1), cy: (Math.sin(a) * r).toFixed(1), r: 2.2, fill: '#A86B34' }, c);
+      }
     }
-  });
+  }
 
-  (async () => {
-    await wait(500);
-    await say(`Hey ${TO_NAME}. 🤍`, true);
-    await say('I noticed you haven’t seemed like yourself lately.');
-    await say('I don’t know what happened, and I don’t want to guess or assume anything.');
-    await say('So I’m just asking, gently: are you okay? Did someone say or do something that upset you?');
-    await say('You can tell me anything. Or nothing at all, that’s okay too.');
-    choices.classList.add('show');
-    scroll(choices);
-  })();
+  /* Lily (left) */
+  {
+    const g = head(95, 300, -1, 1.0);
+    for (let i = 0; i < 6; i++) petal(g, i * 60 + 30, 82, 22, 'url(#lilG2)', 1.0 + i * 0.07);
+    for (let i = 0; i < 6; i++) petal(g, i * 60, 98, 27, 'url(#lilG)', 1.5 + i * 0.07);
+    const c = el('g', { class: 'core', style: '--d:2.3s' }, g);
+    for (let i = 0; i < 6; i++) {
+      const a = (i * 60 + 12) * Math.PI / 180, x = Math.sin(a) * 52, y = -Math.cos(a) * 52;
+      el('line', { x1: 0, y1: 0, x2: x.toFixed(1), y2: y.toFixed(1), stroke: '#D9A441', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, c);
+      el('ellipse', { cx: x.toFixed(1), cy: y.toFixed(1), rx: 6, ry: 3.6, fill: '#A34A12', transform: `rotate(${i * 60 + 12} ${x.toFixed(1)} ${y.toFixed(1)})` }, c);
+    }
+    el('circle', { r: 7, fill: '#9BC24E' }, c);
+    for (let i = 0; i < 6; i++) {
+      const a = (i * 60) * Math.PI / 180;
+      [18, 30].forEach((r, k) => el('circle', { cx: (Math.sin(a) * r).toFixed(1), cy: (-Math.cos(a) * r).toFixed(1), r: 1.8 + k * .3, fill: '#8E2459', opacity: .75 }, c));
+    }
+  }
+
+  /* Lotus (centre, drawn last so it sits in front) */
+  {
+    const g = head(300, 222, 0, 0.3);
+    [-80, -60, -40, -20, 0, 20, 40, 60, 80].forEach((a, i) => petal(g, a, 140, 40, 'url(#lotG)', 0.3 + i * 0.05));
+    [-70, -50, -30, -10, 10, 30, 50, 70].forEach((a, i) => petal(g, a, 118, 36, 'url(#lotG)', 0.7 + i * 0.05));
+    [-54, -27, 0, 27, 54].forEach((a, i) => petal(g, a, 96, 32, 'url(#lotG2)', 1.0 + i * 0.06));
+    const c = el('g', { class: 'core', style: '--d:1.8s' }, g);
+    el('ellipse', { cx: 0, cy: -8, rx: 24, ry: 11, fill: '#F7D154', stroke: '#D7A41D', 'stroke-width': 2 }, c);
+    for (let k = -2; k <= 2; k++) el('circle', { cx: k * 8, cy: -8, r: 2.4, fill: '#C98A12' }, c);
+  }
+
+  setTimeout(() => document.getElementById('stage').classList.add('bloom'), 350);
+
+  const lines = [
+    'Thank you for working so hard.',
+    'You’re doing better than you think.',
+    'Rest is allowed too.',
+    'I’m really proud of you.',
+    'You don’t have to be perfect.',
+    `These flowers are for you, ${TO_NAME}. 🌸`
+  ];
+  let i = -1;
+  const cap = document.getElementById('caption');
+  const em = ['🌸', '🪷', '🌻', '💗', '✨'];
+  function fall(n) {
+    if (reduce) return;
+    for (let k = 0; k < n; k++) {
+      const s = document.createElement('span');
+      s.className = 'fall'; s.textContent = em[Math.floor(Math.random() * em.length)];
+      s.style.left = (Math.random() * 96) + 'vw';
+      s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
+      s.style.animationDelay = (Math.random() * 0.8) + 's';
+      s.style.animationDuration = (4 + Math.random() * 3) + 's';
+      s.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 8000);
+    }
+  }
+  document.getElementById('gardenBtn').addEventListener('click', () => {
+    i = (i + 1) % lines.length;
+    cap.textContent = lines[i];
+    fall(9);
+  });
 })();
 </script>
 </body>
