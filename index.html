@@ -8,44 +8,35 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    color-scheme: light;
-    --bg1: #FFF3F6; --bg2: #E3F4EE;
-    --ink: #3A2640; --soft: #6F5B77;
-    --rose-d: #B8336A;
-    --card: rgba(255,255,255,.78); --line: #F1CFDD;
-    --water: rgba(110,185,225,.35);
-    --focus: #3A2640;
+    :root {
+    color-scheme: dark;
+    --bg1: #110E2A; --bg2: #2B1642;
+    --ink: #FFF1E6; --soft: #CDBBE0; --rose-d: #FFB3C7; --gold: #FFD9A0;
+    --card: rgba(255,255,255,.07); --line: rgba(255,200,220,.28);
+    --focus: #FFD9A0;
     --serif: "Fraunces", Georgia, "Times New Roman", serif;
     --body: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg1: #241329; --bg2: #10281F; --ink: #FFEFF5; --soft: #D8BFD0; --rose-d: #FF8FB4;
-      --card: rgba(255,255,255,.08); --line: #5A3A5E; --water: rgba(90,150,200,.3); --focus: #FFEFF5;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg1: #241329; --bg2: #10281F; --ink: #FFEFF5; --soft: #D8BFD0; --rose-d: #FF8FB4;
-    --card: rgba(255,255,255,.08); --line: #5A3A5E; --water: rgba(90,150,200,.3); --focus: #FFEFF5;
-  }
   *, *::before, *::after { box-sizing: inherit; }
   html { background: var(--bg1); scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
   body { margin: 0; min-height: 100svh; color: var(--ink); font-family: var(--body); font-size: 1.15rem; line-height: 1.75; overflow-x: hidden;
     background: linear-gradient(var(--bg1), var(--bg2)) fixed; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
-  .wrap { max-width: 36rem; margin: 0 auto; padding: 44px 22px 72px; text-align: center; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: radial-gradient(circle at 88% 5%, rgba(255,226,180,.38) 0, rgba(255,226,180,.12) 60px, transparent 140px), radial-gradient(1.5px 1.5px at 8% 12%, #fff, transparent),radial-gradient(1px 1px at 18% 34%, #fff, transparent),radial-gradient(1.5px 1.5px at 27% 8%, #fff, transparent),radial-gradient(1px 1px at 36% 26%, #fff, transparent),radial-gradient(1.5px 1.5px at 46% 14%, #fff, transparent),radial-gradient(1px 1px at 58% 6%, #fff, transparent),radial-gradient(1.5px 1.5px at 66% 30%, #fff, transparent),radial-gradient(1px 1px at 74% 16%, #fff, transparent),radial-gradient(1.5px 1.5px at 92% 38%, #fff, transparent),radial-gradient(1px 1px at 12% 58%, #fff, transparent),radial-gradient(1.5px 1.5px at 30% 72%, #fff, transparent),radial-gradient(1px 1px at 52% 64%, #fff, transparent),radial-gradient(1.5px 1.5px at 70% 80%, #fff, transparent),radial-gradient(1px 1px at 88% 66%, #fff, transparent),radial-gradient(1.5px 1.5px at 6% 88%, #fff, transparent),radial-gradient(1px 1px at 42% 92%, #fff, transparent),radial-gradient(1.5px 1.5px at 80% 94%, #fff, transparent);
+    animation: twinkle 5s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+  .big { margin: 0 0 1rem; font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1.35; color: var(--gold); }
+  .wrap { position: relative; z-index: 1; max-width: 36rem; margin: 0 auto; padding: 44px 22px 72px; text-align: center; }
 
   .eyebrow { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--rose-d); }
   h1, h2 { margin: .3rem 0 1.2rem; font-family: var(--serif); font-weight: 700; font-size: clamp(2.1rem, 8.5vw, 3.4rem); line-height: 1.12; text-wrap: balance; }
   h2 { font-size: clamp(1.8rem, 7vw, 2.6rem); margin-top: 1.4rem; }
   .stage { margin-top: 1.6rem; }
-  .sher { margin: 0 0 1.4rem; padding: 1.3rem 1.2rem; border-radius: 26px; background: var(--card); border: 1.5px dashed var(--line); font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.85; color: var(--rose-d); text-wrap: balance; }
+  .sher { margin: 1.6rem 0 0; padding: 1.3rem 1.2rem; border-radius: 26px; background: var(--card); border: 1.5px dashed var(--line); font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.85; color: var(--rose-d); text-wrap: balance; }
   .msg { text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 26px; padding: 1.5rem 1.4rem; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .msg + .msg { margin-top: 1.2rem; }
   .msg p { margin: 0 0 1em; }
@@ -83,18 +74,12 @@
 </head>
 <body>
 <div class="wrap">
-
-  <p class="eyebrow">For <span data-to>Khushi</span></p>
-  <h1>Hii Khushi, tell me how you’re doing 🤍</h1>
+  <p class="eyebrow">For <span data-to>Khushi</span> 🌙</p>
+  <h1>Are you okay now?</h1>
 
   <div class="msg">
-    <p>Hii Khushi, my favourite human. I wanted to check in properly and ask how you’ve really been feeling lately. Not just the quick “I’m fine” we sometimes say out of habit, but how you’re doing for real. How has your day been? Has anything been bothering you, or is there something you’ve been wanting to tell someone but haven’t found the right moment to say?</p>
-    <p>You know you can talk to me about anything, right? You don’t need to organise your thoughts or explain every little detail perfectly. Tell me the big things, the tiny things, the things that made you smile, the things that irritated you, or even the things you can’t quite put into words yet. I’ll listen without judging you, and you don’t have to make your feelings seem smaller just to make them easier to explain.</p>
-    <p>And I know I can be harsh sometimes, or say things a little too directly. If I ever make you feel bad, please tell me. I might not always get everything right, but I never want you to feel like you have to hide how you’re feeling from me. You’re my best friend, and your feelings matter to me. I’d rather understand what’s going on than have you quietly deal with it all by yourself.</p>
-    <p>You don’t have to be cheerful around me all the time, either. If you want to vent, I’m here. If you want advice, I’ll try my best. If you just want a distraction, we can talk nonsense, share stupid jokes, or laugh at absolutely nothing. And if you don’t feel like talking right now, that’s okay too. You never have to force yourself or pretend to be okay just for my sake.</p>
-    <p>So tell me, bestie, how are you feeling today? Have you been taking care of yourself? Have you eaten properly, had some rest, and found even a little time to breathe? I know you have a lot going on, and I hope you’re giving yourself some of the care and patience you give to everyone else. You don’t have to handle every single thing at once.</p>
-    <p>And please remember, you don’t need a special reason to message me. You can text me when you’re happy, upset, confused, bored, or just feel like talking. I may not always have the perfect answer, but I’ll make time to listen and try to understand. I care about you a lot, Khushi, and I genuinely want to know how you’re doing—not because you owe me an explanation, but because you’re important to me.</p>
-    <p>There’s no pressure to tell me everything, and you can share as much or as little as you want. I just wanted you to know that you have someone in your corner, on the good days and the difficult ones. Sending you this little bouquet with a whole lot of love, and hoping it brings even a small smile to your face. 💐🤍</p>
+    <p>You weren’t okay, and that’s completely alright. You don’t have to be strong every single day, and you don’t have to pretend with me.</p>
+    <p>Are you okay now? If you are, I’m so glad. If you’re not, that’s okay too. You don’t have to explain anything or prove anything to anyone. Take a slow, deep breath, drink some water, and be gentle with yourself.</p>
   </div>
 
   <div class="stage" id="stage">
@@ -104,22 +89,20 @@
     <p class="caption" id="caption" aria-live="polite">Tap the bouquet 💐</p>
   </div>
 
-  <p class="sher">Dard hai aaj, par kal yeh bhi guzar jaayega,<br>Dil ka har bojh dheere-dheere utar jaayega.<br>Gulaab ki tarah tu kaanton mein bhi khilti hai,<br>Bas muskura de, mera din sanwar jaayega. 🌹</p>
-
-  <h2>You’ve been working so hard</h2>
-
+  <h2>I’m right here 🤍</h2>
   <div class="msg">
-    <p>I see how much you’re doing: the long days, the effort you put in, and how you keep going even when you’re tired. I just wanted to say thank you for all of that, and to tell you that I’m really proud of you.</p>
-    <p>You may not say it out loud, but it matters, and it shows. Please don’t forget to rest too. You’re allowed to slow down.</p>
-    <p>And since you deserve something beautiful for all your hard work, I made this bouquet above for you. 💐</p>
+    <p class="big">I am there for you.</p>
+    <p>If there’s anything on your mind, big or small, you can tell me. No judgment and no questions, I’m just here to listen.</p>
+    <p>And if you don’t feel like talking right now, that’s okay too. Message me whenever you’re ready, day or night. 🌙</p>
   </div>
 
-
   <ul class="legend">
-    <li>🌹 <b>Red roses:</b> love, care and a heart that keeps blooming, just like you</li>
+    <li>🌹 <b>Red roses:</b> this bouquet is only for you, may your smile keep blooming just like these</li>
   </ul>
 
-  <p class="sign">Always here for you,<strong data-from>R 🐒</strong></p>
+  <p class="sher">Even the longest night gives way to light,<br>and every aching heart will find its flight.<br>You’re never alone, so lean on me,<br>I’m here for you, as steady as can be. 🌹</p>
+
+  <p class="sign">Always with you,<strong data-from>R 🐒</strong></p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -301,16 +284,15 @@
   setTimeout(() => document.getElementById('stage').classList.add('bloom'), 350);
 
   const lines = [
-    'Thank you for working so hard.',
-    'You’re doing better than you think.',
-    'Rest is allowed too.',
-    'I’m really proud of you.',
-    'You don’t have to be perfect.',
-    `This bouquet is for you, ${TO_NAME}. 🌹`
+    'You are enough, exactly as you are.',
+    'Rest today. It will get better.',
+    'You are not alone. I’m right here.',
+    'Take a slow, deep breath. 🤍',
+    `This bouquet is just for you, ${TO_NAME}. 🌹`
   ];
   let i = -1;
   const cap = document.getElementById('caption');
-  const em = ['🌹', '🌸', '💗', '✨', '🌷'];
+  const em = ['🌹', '🌙', '✨', '💗', '⭐'];
   function fall(n) {
     if (reduce) return;
     for (let k = 0; k < n; k++) {
