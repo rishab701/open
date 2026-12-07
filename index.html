@@ -3,317 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flowers for Khushi</title>
+<title>A Letter for Khushi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>
-    :root {
-    color-scheme: dark;
-    --bg1: #110E2A; --bg2: #2B1642;
-    --ink: #FFF1E6; --soft: #CDBBE0; --rose-d: #FFB3C7; --gold: #FFD9A0;
-    --card: rgba(255,255,255,.07); --line: rgba(255,200,220,.28);
-    --focus: #FFD9A0;
-    --serif: "Fraunces", Georgia, "Times New Roman", serif;
-    --body: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  :root {
+    color-scheme: light;
+    --desk: #F1E4D2; --desk2: #E6D3BA;
+    --paper: #FFFBF1; --ink: #2F3A5A; --line: rgba(110,140,190,.32); --margin: rgba(214,92,92,.5);
+    --accent: #B4415E; --soft: #6B5F57;
+    --hand: "Kalam", "Segoe Print", "Bradley Hand", cursive;
+    --title: "Caveat", "Kalam", "Segoe Script", cursive;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  *, *::before, *::after { box-sizing: inherit; }
-  html { background: var(--bg1); scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
-  body { margin: 0; min-height: 100svh; color: var(--ink); font-family: var(--body); font-size: 1.15rem; line-height: 1.75; overflow-x: hidden;
-    background: linear-gradient(var(--bg1), var(--bg2)) fixed; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
-  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background-image: radial-gradient(circle at 88% 5%, rgba(255,226,180,.38) 0, rgba(255,226,180,.12) 60px, transparent 140px), radial-gradient(1.5px 1.5px at 8% 12%, #fff, transparent),radial-gradient(1px 1px at 18% 34%, #fff, transparent),radial-gradient(1.5px 1.5px at 27% 8%, #fff, transparent),radial-gradient(1px 1px at 36% 26%, #fff, transparent),radial-gradient(1.5px 1.5px at 46% 14%, #fff, transparent),radial-gradient(1px 1px at 58% 6%, #fff, transparent),radial-gradient(1.5px 1.5px at 66% 30%, #fff, transparent),radial-gradient(1px 1px at 74% 16%, #fff, transparent),radial-gradient(1.5px 1.5px at 92% 38%, #fff, transparent),radial-gradient(1px 1px at 12% 58%, #fff, transparent),radial-gradient(1.5px 1.5px at 30% 72%, #fff, transparent),radial-gradient(1px 1px at 52% 64%, #fff, transparent),radial-gradient(1.5px 1.5px at 70% 80%, #fff, transparent),radial-gradient(1px 1px at 88% 66%, #fff, transparent),radial-gradient(1.5px 1.5px at 6% 88%, #fff, transparent),radial-gradient(1px 1px at 42% 92%, #fff, transparent),radial-gradient(1.5px 1.5px at 80% 94%, #fff, transparent);
-    animation: twinkle 5s ease-in-out infinite alternate; }
-  @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
-  .big { margin: 0 0 1rem; font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1.35; color: var(--gold); }
-  .wrap { position: relative; z-index: 1; max-width: 36rem; margin: 0 auto; padding: 44px 22px 72px; text-align: center; }
-
-  .eyebrow { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--rose-d); }
-  h1, h2 { margin: .3rem 0 1.2rem; font-family: var(--serif); font-weight: 700; font-size: clamp(2.1rem, 8.5vw, 3.4rem); line-height: 1.12; text-wrap: balance; }
-  h2 { font-size: clamp(1.8rem, 7vw, 2.6rem); margin-top: 1.4rem; }
-  .stage { margin-top: 1.6rem; }
-  .sher { margin: 1.6rem 0 0; padding: 1.3rem 1.2rem; border-radius: 26px; background: var(--card); border: 1.5px dashed var(--line); font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.85; color: var(--rose-d); text-wrap: balance; }
-  .msg { text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 26px; padding: 1.5rem 1.4rem; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .msg + .msg { margin-top: 1.2rem; }
-  .msg p { margin: 0 0 1em; }
-  .msg p:last-child { margin: 0; }
-
-  .stage { position: relative; margin: -.5rem 0 2rem; width: min(125vw, 760px); left: 50%; transform: translateX(-50%); }
-  .garden-btn { appearance: none; background: none; border: 0; padding: 0; width: 100%; cursor: pointer; border-radius: 28px; -webkit-tap-highlight-color: transparent; }
-  .garden { display: block; width: 100%; height: auto; overflow: visible; }
-  .water { fill: var(--water); }
-  .p { transform: scale(0); transform-box: fill-box; transform-origin: 50% 100%; transition: transform 1.3s cubic-bezier(.34,1.56,.64,1) var(--d, 0s); }
-  .bloom .p { transform: scale(1); }
-  .core { transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform .9s cubic-bezier(.34,1.56,.64,1) var(--d, 1.6s); }
-  .bloom .core { transform: scale(1); }
-  .stem { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.6s ease var(--d, 0s); }
-  .bloom .stem { stroke-dashoffset: 0; }
-  .leaf { transform: scale(0); transform-box: fill-box; transform-origin: 0% 50%; transition: transform 1s cubic-bezier(.34,1.56,.64,1) var(--d, .8s); }
-  .bloom .leaf { transform: scale(1); }
-  .garden-btn:active .garden { transform: scale(.99); }
-
-  .caption { min-height: 3.4em; margin: .6rem auto 0; max-width: 24rem; padding: 0 12px; font-family: var(--serif); font-style: italic; font-size: 1.4rem; line-height: 1.4; color: var(--rose-d); display: grid; place-items: center; text-wrap: balance; }
-  .legend { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: .5rem; text-align: left; }
-  .legend li { background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: .6rem 1rem; font-size: 1.05rem; line-height: 1.5; }
-  .legend b { font-family: var(--serif); }
-
-  .fall { position: fixed; top: -30px; z-index: 40; pointer-events: none; font-size: 1.6rem; animation: fall 5s ease-in forwards; }
-  @keyframes fall { to { transform: translate(var(--dx, 30px), 110vh) rotate(260deg); opacity: .2; } }
-
-  .sign { margin: 2rem 0 0; color: var(--soft); }
-  .sign strong { display: block; font-family: var(--serif); font-size: 2rem; color: var(--ink); line-height: 1.3; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: .001ms !important; transition-delay: 0ms !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { color-scheme: dark; --desk: #1E1713; --desk2: #120D0A; --soft: #CDBFB3; }
   }
+  :root[data-theme="dark"] { color-scheme: dark; --desk: #1E1713; --desk2: #120D0A; --soft: #CDBFB3; }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { background: var(--desk); scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100svh; background: linear-gradient(var(--desk), var(--desk2)) fixed; font-family: var(--hand); }
+  .desk { max-width: 40rem; margin: 0 auto; padding: 36px 14px 64px; }
+  .tag { margin: 0 0 1.2rem; text-align: center; font-family: var(--title); font-size: 1.7rem; color: var(--accent); }
+
+  .letter { position: relative; background-color: var(--paper); color: var(--ink); border-radius: 6px;
+    padding: 2.4rem 1.3rem 1rem 3.2rem; font-size: 1.2rem; line-height: 2rem;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(2rem - 1px), var(--line) calc(2rem - 1px), var(--line) 2rem);
+    background-position: 0 2.4rem; box-shadow: 0 1px 2px rgba(0,0,0,.15), 0 18px 40px rgba(60,35,10,.25);
+    animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+  .letter::before { content: ""; position: absolute; top: 0; bottom: 0; left: 2.3rem; width: 2px; background: var(--margin); }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px) rotate(-.6deg); } to { opacity: 1; transform: none; } }
+  .date { margin: 0 0 2rem; text-align: right; color: var(--soft); }
+  .letter { --soft: #6B5F57; }
+  .letter p { margin: 0 0 2rem; }
+  .dear { font-family: var(--title); font-size: 2.4rem; line-height: 2rem; font-weight: 700; margin-bottom: 2rem !important; color: var(--accent); }
+  .key { font-weight: 700; color: var(--accent); }
+  .sign { margin: 0; font-family: var(--title); font-size: 1.9rem; line-height: 2rem; }
+  .sign strong { display: block; font-size: 2.3rem; margin-top: .2rem; }
+  .ps { margin-top: 2rem; }
+  .sher { font-style: italic; padding-left: 1rem; margin-bottom: 1rem !important; }
+  @media (min-width: 560px) { .letter { padding: 2.8rem 2.2rem 1rem 4.4rem; font-size: 1.3rem; } .letter::before { left: 3.4rem; } .desk { padding-top: 56px; } }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .letter { animation: none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <p class="eyebrow">For <span data-to>Khushi</span> 🌙</p>
-  <h1>Are you okay now?</h1>
+<main class="desk">
+  <p class="tag">Good afternoon ☀️</p>
+  <article class="letter">
+    <p class="date">December 7, 2026</p>
+    <p class="dear">Dear <span data-to>Khushi</span>,</p>
 
-  <div class="msg">
-    <p>You weren’t okay, and that’s completely alright. You don’t have to be strong every single day, and you don’t have to pretend with me.</p>
-    <p>Are you okay now? If you are, I’m so glad. If you’re not, that’s okay too. You don’t have to explain anything or prove anything to anyone. Take a slow, deep breath, drink some water, and be gentle with yourself.</p>
-  </div>
+    <p>Good afternoon! I wanted to check on you properly, so I’m writing you this letter instead of a quick text.</p>
 
-  <div class="stage" id="stage">
-    <button class="garden-btn" id="gardenBtn" type="button" aria-label="Tap the bouquet for a message">
-      <canvas class="garden" id="gl" width="760" height="870" style="aspect-ratio:760/870"></canvas>
-    </button>
-    <p class="caption" id="caption" aria-live="polite">Tap the bouquet 💐</p>
-  </div>
+    <p>First things first: <span class="key">are you okay now? Is everything alright?</span> You weren’t okay for a while, and I noticed. You don’t have to explain, and you don’t have to pretend with me. If you’re feeling better, I’m so glad. If you’re not there yet, that’s alright too.</p>
 
-  <h2>I’m right here 🤍</h2>
-  <div class="msg">
-    <p class="big">I am there for you.</p>
-    <p>If there’s anything on your mind, big or small, you can tell me. No judgment and no questions, I’m just here to listen.</p>
-    <p>And if you don’t feel like talking right now, that’s okay too. Message me whenever you’re ready, day or night. 🌙</p>
-  </div>
+    <p>I want you to know how I see you. You work harder than you ever give yourself credit for. You show up on the long days, the tired days, the days when nobody is clapping, and that is real strength, even when it doesn’t feel like it.</p>
 
-  <ul class="legend">
-    <li>🌹 <b>Red roses:</b> this bouquet is only for you, may your smile keep blooming just like these</li>
-  </ul>
+    <p>A bad phase is not a bad life. This heavy chapter doesn’t get to write your whole story. You have survived every hard day you’ve ever had, and your record so far is one hundred percent.</p>
 
-  <p class="sher">Even the longest night gives way to light,<br>and every aching heart will find its flight.<br>You’re never alone, so lean on me,<br>I’m here for you, as steady as can be. 🌹</p>
+    <p>So here’s what I want from you. Rest when you need to. Celebrate the small wins. Forgive yourself for the days you couldn’t do it all. And when the world gets loud, remember that you are enough, exactly as you are, and capable of far more than you think.</p>
 
-  <p class="sign">Always with you,<strong data-from>R 🐒</strong></p>
-</div>
+    <p><span class="key">I am there for you.</span> Anything on your mind, big or small, you can tell me, at any hour, with zero judgment. And if you don’t feel like talking, we can just sit quietly, watch something silly, or eat something delicious. Your call.</p>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <p>I’m so proud of you, and I believe in you. Always.</p>
+
+    <p class="sign">Your best friend,<strong data-from>R 🐒</strong></p>
+
+    <p class="ps">P.S. a little something for you:</p>
+    <p class="sher">Even the longest night gives way to light,<br>and every aching heart will find its flight.<br>You’re never alone, so lean on me,<br>I’m here for you, as steady as can be.</p>
+  </article>
+</main>
 <script>
-(() => {
   // Names: change these here
   const TO_NAME = "Khushi", FROM_NAME = "R 🐒";
-
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-to]').forEach(e => e.textContent = TO_NAME);
   document.querySelectorAll('[data-from]').forEach(e => e.textContent = FROM_NAME);
-  document.title = `Flowers for ${TO_NAME}`;
-
-  const NS = 'http://www.w3.org/2000/svg';
-  const el = (tag, attrs, parent) => {
-    const e = document.createElementNS(NS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
-  };
-  const petal = (parent, a, len, wid, fill, delay) => {
-    const g = el('g', { transform: `rotate(${a})` }, parent);
-    el('path', {
-      class: 'p', fill, stroke: 'rgba(70,0,30,.35)', 'stroke-width': 1.4, style: `--d:${delay}s`,
-      d: `M0 0C${-wid} ${-len * .3} ${-wid * .8} ${-len * .85} 0 ${-len}C${wid * .8} ${-len * .85} ${wid} ${-len * .3} 0 0Z`
-    }, g);
-  };
-
-  const stage = document.getElementById('stage');
-  const cv = document.getElementById('gl');
-  const api = { boost: 0 };
-  let renderer = null;
-  if (window.THREE) { try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { renderer = null; } }
-  if (!renderer) { cv.style.display = 'none'; stage.insertAdjacentHTML('afterbegin', '<div style="font-size:7rem;line-height:1.3" aria-hidden="true">💐</div>'); }
-  else init();
-
-  function init() {
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.0;
-    const scene = new THREE.Scene();
-    const cam = new THREE.PerspectiveCamera(32, 760 / 870, .1, 100);
-    cam.position.set(0, 2.2, 12.8); cam.lookAt(0, -.7, 0);
-    scene.add(new THREE.HemisphereLight(0xfff4f0, 0x4a2a20, .6));
-    const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(4, 7, 8); scene.add(key);
-    const rimL = new THREE.DirectionalLight(0xff9aa8, .55); rimL.position.set(-6, 2, -4); scene.add(rimL);
-    let sd = 11; const rnd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
-    const C = h => new THREE.Color(h).convertSRGBToLinear();
-    const DS = THREE.DoubleSide, up = new THREE.Vector3(0, 1, 0);
-
-    /* ---------- one real 3D rose: rings of curved, cupped petals ---------- */
-    const RINGS = [
-      { n: 3, r0: .10, y0: 0,    th0: .02, bend: .15, curl: 0,  W: .34, H: .62, br: .55 },
-      { n: 4, r0: .20, y0: -.02, th0: .08, bend: .35, curl: 0,  W: .50, H: .85, br: .65 },
-      { n: 5, r0: .32, y0: -.05, th0: .20, bend: .55, curl: .2, W: .68, H: 1.05, br: .75 },
-      { n: 6, r0: .46, y0: -.10, th0: .38, bend: .70, curl: .5, W: .85, H: 1.22, br: .88 },
-      { n: 7, r0: .60, y0: -.18, th0: .60, bend: .80, curl: .8, W: 1.0, H: 1.30, br: 1.0 },
-      { n: 7, r0: .72, y0: -.30, th0: .95, bend: .70, curl: 1.0, W: 1.1, H: 1.30, br: 1.0 }
-    ];
-    function roseGeo() {
-      const pos = [], col = [], idx = [], nv = 14, nu = 16;
-      RINGS.forEach((rg, ri) => {
-        for (let n = 0; n < rg.n; n++) {
-          const a = ri * .9 + n * (Math.PI * 2 / rg.n) + (rnd() - .5) * .25, j0 = pos.length / 3;
-          const rad = [0], yy = [0], ds = rg.H / nv;
-          for (let j = 1; j <= nv; j++) {
-            const v = (j - .5) / nv, th = rg.th0 + rg.bend * v + rg.curl * Math.pow(v, 4);
-            yy.push(yy[j - 1] + Math.cos(th) * ds); rad.push(rad[j - 1] + Math.sin(th) * ds);
-          }
-          for (let j = 0; j <= nv; j++) {
-            const v = j / nv, shape = Math.sqrt(Math.max(0, 1 - Math.pow(v, 5))) * (.62 + .38 * Math.sin(v * Math.PI));
-            for (let i = 0; i <= nu; i++) {
-              const u = i / nu * 2 - 1, xl = u * rg.W * shape;
-              const Rr = rg.r0 + rad[j] + .035 * Math.sin(u * 4 + n + ri) * Math.pow(v, 3);
-              const phi = Math.max(-1.5, Math.min(1.5, xl / Math.max(.12, (rg.r0 + rad[j]) * .95)));
-              const X = Rr * Math.sin(phi), Z = Rr * Math.cos(phi), Y = yy[j] + rg.y0 + .05 * u * u * v;
-              pos.push(X * Math.cos(a) + Z * Math.sin(a), Y, -X * Math.sin(a) + Z * Math.cos(a));
-              const s = Math.min(1, v / .6), s2 = s * s * (3 - 2 * s);
-              let r = .22 + .58 * s2, g = .01 + .03 * s2, b = .05 + .05 * s2;
-              if (v > .88) { const l = (v - .88) / .12 * .5; r += (.95 - r) * l; g += (.22 - g) * l; b += (.28 - b) * l; }
-              const br = rg.br * (.94 + .12 * rnd());
-              col.push(Math.pow(r * br, 2.2), Math.pow(g * br, 2.2), Math.pow(b * br, 2.2));
-            }
-          }
-          for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
-            const A = j0 + j * (nu + 1) + i, B = A + 1, C = A + nu + 1, D = C + 1;
-            idx.push(A, C, B, B, C, D);
-          }
-        }
-      });
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-      g.setIndex(idx); g.computeVertexNormals(); return g;
-    }
-    const roseMat = new THREE.MeshStandardMaterial({ vertexColors: true, side: DS, roughness: .5, metalness: 0 });
-    const geos = [roseGeo(), roseGeo(), roseGeo()];
-
-    const bouquet = new THREE.Group(); scene.add(bouquet);
-    const dome = (i, n, cap) => {
-      const u = (i + .5) / n, a = Math.acos(1 - u * (1 - Math.cos(cap))), b = i * 2.399963;
-      return new THREE.Vector3(Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b));
-    };
-
-    const head = new THREE.Group(); head.position.y = -.5; bouquet.add(head);
-    head.add(new THREE.Mesh(new THREE.SphereGeometry(1.7, 24, 16), new THREE.MeshStandardMaterial({ color: C(0x1f5a35), roughness: .8 })));
-    /* ---------- paper flaps behind the roses ---------- */
-    const kraft = new THREE.MeshStandardMaterial({ color: C(0xcfa97a), roughness: .9, side: DS });
-    for (let f = 0; f < 5; f++) {
-      const g = new THREE.PlaneGeometry(1.7, 1.2); g.translate(0, .6, 0);
-      const m = new THREE.Mesh(g, kraft), ang = f * 1.2566 + .3;
-      m.position.set(Math.sin(ang) * 2.0, -.7, Math.cos(ang) * 2.0); m.rotation.y = ang; m.rotateX(.5); bouquet.add(m);
-    }
-
-    /* ---------- green leaves between the roses ---------- */
-    const lg = new THREE.BufferGeometry(), lp = [], li = [];
-    for (let j = 0; j <= 8; j++) for (let i = 0; i <= 2; i++) {
-      const v = j / 8, u = i - 1, w = .24 * Math.sin(Math.PI * Math.pow(v, .75));
-      lp.push(u * w, v, -.28 * v * v - .05 * (1 - Math.abs(u)));
-      if (j < 8 && i < 2) { const A = j * 3 + i; li.push(A, A + 3, A + 1, A + 1, A + 3, A + 4); }
-    }
-    lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); lg.setIndex(li); lg.computeVertexNormals();
-    const leafMats = [0x2c7a44, 0x3a9150, 0x24663a].map(c => new THREE.MeshStandardMaterial({ color: C(c), side: DS, roughness: .55 }));
-    for (let j = 0; j < 40; j++) {
-      const d = dome(j, 40, 1.45), m = new THREE.Mesh(lg, leafMats[j % 3]);
-      m.position.copy(d).multiplyScalar(1.3); m.quaternion.setFromUnitVectors(up, d); m.rotateY(rnd() * 6.28);
-      m.scale.set(1.1, 1.05 + .3 * rnd(), 1.1); head.add(m);
-    }
-
-    /* ---------- the roses ---------- */
-    for (let i = 0; i < 22; i++) {
-      const d = dome(i, 22, 1.4), m = new THREE.Mesh(geos[i % 3], roseMat);
-      m.position.copy(d).multiplyScalar(1.5); m.quaternion.setFromUnitVectors(up, d); m.rotateY(rnd() * 6.28);
-      m.scale.setScalar(.37 + .07 * rnd()); head.add(m);
-    }
-
-    /* ---------- newspaper cone, kraft collar, ribbon and bow ---------- */
-    const c2 = document.createElement('canvas'); c2.width = c2.height = 512;
-    const x2 = c2.getContext('2d'); x2.fillStyle = '#eadfc8'; x2.fillRect(0, 0, 512, 512);
-    for (let y = 10; y < 512; y += 11) { let x = 8; while (x < 500) { const w = 10 + Math.random() * 34; x2.fillStyle = 'rgba(70,58,44,.6)'; x2.fillRect(x, y, w, 4.5); x += w + 5; } }
-    x2.fillStyle = 'rgba(50,40,30,.85)'; [[20, 52, 200, 12], [270, 180, 180, 10], [30, 330, 220, 12]].forEach(r => x2.fillRect(...r));
-    const tex = new THREE.CanvasTexture(c2); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 1.3); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
-    const cone = new THREE.Mesh(new THREE.CylinderGeometry(2.1, .35, 3.1, 56, 1, true), new THREE.MeshStandardMaterial({ map: tex, side: DS, roughness: .9 }));
-    cone.position.y = -2.05; bouquet.add(cone);
-    const collar = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 1.8, .6, 56, 1, true), kraft); collar.position.y = -.82; bouquet.add(collar);
-    const rib = new THREE.MeshStandardMaterial({ color: C(0xc8102e), roughness: .35, side: DS });
-    const band = new THREE.Mesh(new THREE.TorusGeometry(.875, .08, 10, 72), rib); band.rotation.x = Math.PI / 2; band.position.y = -2.7; bouquet.add(band);
-    const bow = new THREE.Group(); bow.position.set(0, -2.7, .95); bouquet.add(bow);
-    [-1, 1].forEach(sg => {
-      const l = new THREE.Mesh(new THREE.TorusGeometry(.3, .07, 10, 28), rib); l.scale.set(1, .75, .6); l.position.x = sg * .32; l.rotation.z = sg * .35; bow.add(l);
-      const tg = new THREE.PlaneGeometry(.22, 1.3, 1, 12); tg.translate(0, -.65, 0);
-      const tp = tg.attributes.position;
-      for (let q = 0; q < tp.count; q++) { const t = -tp.getY(q) / 1.3; tp.setX(q, tp.getX(q) + sg * (.55 * t * t + .1 * t)); tp.setZ(q, .22 * t); }
-      tg.computeVertexNormals(); bow.add(new THREE.Mesh(tg, rib));
-    });
-    const knot = new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 12), rib); knot.scale.z = .8; bow.add(knot);
-
-    /* soft ground shadow */
-    const c3 = document.createElement('canvas'); c3.width = c3.height = 128;
-    const x3 = c3.getContext('2d'), gr = x3.createRadialGradient(64, 64, 4, 64, 64, 62);
-    gr.addColorStop(0, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x3.fillStyle = gr; x3.fillRect(0, 0, 128, 128);
-    const sh = new THREE.Mesh(new THREE.CircleGeometry(1.9, 40), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c3), transparent: true, depthWrite: false }));
-    sh.rotation.x = -Math.PI / 2; sh.position.y = -3.7; scene.add(sh);
-
-    function size() { const w = stage.clientWidth || 760; renderer.setSize(w, w * 870 / 760, false); }
-    size(); window.addEventListener('resize', size);
-    const ease = x => { x = Math.max(0, Math.min(1, x)); return 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2); };
-    let spin = 0, last = performance.now(); const t0 = last;
-    function frame(now) {
-      const dt = Math.min(.05, (now - last) / 1000); last = now;
-      api.boost *= Math.pow(.2, dt); spin += dt * (.5 + api.boost * 2.5);
-      bouquet.rotation.y = spin; bouquet.scale.setScalar(.2 + .8 * ease((now - t0) / 1800));
-      renderer.render(scene, cam); requestAnimationFrame(frame);
-    }
-    if (reduce) { bouquet.rotation.y = .5; renderer.render(scene, cam); } else requestAnimationFrame(frame);
-  }
-
-  setTimeout(() => document.getElementById('stage').classList.add('bloom'), 350);
-
-  const lines = [
-    'You are enough, exactly as you are.',
-    'Rest today. It will get better.',
-    'You are not alone. I’m right here.',
-    'Take a slow, deep breath. 🤍',
-    `This bouquet is just for you, ${TO_NAME}. 🌹`
-  ];
-  let i = -1;
-  const cap = document.getElementById('caption');
-  const em = ['🌹', '🌙', '✨', '💗', '⭐'];
-  function fall(n) {
-    if (reduce) return;
-    for (let k = 0; k < n; k++) {
-      const s = document.createElement('span');
-      s.className = 'fall'; s.textContent = em[Math.floor(Math.random() * em.length)];
-      s.style.left = (Math.random() * 96) + 'vw';
-      s.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px');
-      s.style.animationDelay = (Math.random() * 0.8) + 's';
-      s.style.animationDuration = (4 + Math.random() * 3) + 's';
-      s.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 8000);
-    }
-  }
-  document.getElementById('gardenBtn').addEventListener('click', () => {
-    i = (i + 1) % lines.length;
-    cap.textContent = lines[i];
-    api.boost = 1;
-    fall(9);
-  });
-})();
+  document.title = `A Letter for ${TO_NAME}`;
 </script>
 </body>
 </html>
