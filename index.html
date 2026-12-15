@@ -3,86 +3,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A Letter for Khushi</title>
+<title>I noticed, Khushi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    color-scheme: light;
-    --desk: #F1E4D2; --desk2: #E6D3BA;
-    --paper: #FFFBF1; --ink: #2F3A5A; --line: rgba(110,140,190,.32); --margin: rgba(214,92,92,.5);
-    --accent: #B4415E; --soft: #6B5F57;
-    --hand: "Kalam", "Segoe Print", "Bradley Hand", cursive;
-    --title: "Caveat", "Kalam", "Segoe Script", cursive;
+    color-scheme: dark;
+    --bg1: #14101F; --bg2: #2B1B2C;
+    --ink: #F8ECDD; --soft: #CDB9C8;
+    --amber: #FFC773; --amber-d: #E89A3C;
+    --card: rgba(255,255,255,.06); --line: rgba(255,199,115,.3);
+    --focus: #FFFFFF;
+    --serif: "Lora", Georgia, "Times New Roman", serif;
+    --body: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { color-scheme: dark; --desk: #1E1713; --desk2: #120D0A; --soft: #CDBFB3; }
-  }
-  :root[data-theme="dark"] { color-scheme: dark; --desk: #1E1713; --desk2: #120D0A; --soft: #CDBFB3; }
   *, *::before, *::after { box-sizing: inherit; }
-  html { background: var(--desk); scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
-  body { margin: 0; min-height: 100svh; background: linear-gradient(var(--desk), var(--desk2)) fixed; font-family: var(--hand); }
-  .desk { max-width: 40rem; margin: 0 auto; padding: 36px 14px 64px; }
-  .tag { margin: 0 0 1.2rem; text-align: center; font-family: var(--title); font-size: 1.7rem; color: var(--accent); }
+  html { background: var(--bg1); scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 1.15rem; line-height: 1.8; overflow-x: hidden;
+    background: linear-gradient(var(--bg1), var(--bg2)) fixed; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .glow-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 2s ease;
+    background: radial-gradient(60% 45% at 50% 28%, rgba(255,190,100,.28), transparent 70%); }
+  .on .glow-bg { opacity: 1; }
+  .page { position: relative; z-index: 1; }
 
-  .letter { position: relative; background-color: var(--paper); color: var(--ink); border-radius: 6px;
-    padding: 2.4rem 1.3rem 1rem 3.2rem; font-size: 1.2rem; line-height: 2rem;
-    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(2rem - 1px), var(--line) calc(2rem - 1px), var(--line) 2rem);
-    background-position: 0 2.4rem; box-shadow: 0 1px 2px rgba(0,0,0,.15), 0 18px 40px rgba(60,35,10,.25);
-    animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
-  .letter::before { content: ""; position: absolute; top: 0; bottom: 0; left: 2.3rem; width: 2px; background: var(--margin); }
-  @keyframes rise { from { opacity: 0; transform: translateY(22px) rotate(-.6deg); } to { opacity: 1; transform: none; } }
-  .date { margin: 0 0 2rem; text-align: right; color: var(--soft); }
-  .letter { --soft: #6B5F57; }
-  .letter p { margin: 0 0 2rem; }
-  .dear { font-family: var(--title); font-size: 2.4rem; line-height: 2rem; font-weight: 700; margin-bottom: 2rem !important; color: var(--accent); }
-  .key { font-weight: 700; color: var(--accent); }
-  .sign { margin: 0; font-family: var(--title); font-size: 1.9rem; line-height: 2rem; }
-  .sign strong { display: block; font-size: 2.3rem; margin-top: .2rem; }
-  .ps { margin-top: 2rem; }
-  .sher { font-style: italic; padding-left: 1rem; margin-bottom: 1rem !important; }
-  @media (min-width: 560px) { .letter { padding: 2.8rem 2.2rem 1rem 4.4rem; font-size: 1.3rem; } .letter::before { left: 3.4rem; } .desk { padding-top: 56px; } }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-  @media (prefers-reduced-motion: reduce) { .letter { animation: none; } }
+  .hero { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 36px 22px 56px; }
+  .lamp-btn { appearance: none; background: none; border: 0; padding: 0; cursor: pointer; width: min(52vw, 210px); border-radius: 24px; -webkit-tap-highlight-color: transparent; }
+  .lamp { display: block; width: 100%; height: auto; overflow: visible; }
+  .halo { opacity: 0; transition: opacity 1.4s ease; }
+  .shade { fill: #6A5668; transition: fill 1.2s ease; }
+  .bulb { fill: #8C7A8A; transition: fill 1.2s ease; }
+  .on .halo { opacity: 1; }
+  .on .shade { fill: #F2B35E; }
+  .on .bulb { fill: #FFF3C9; }
+  .tap { margin: .8rem 0 0; font-family: var(--serif); font-style: italic; color: var(--soft); transition: opacity .4s; }
+  .on .tap { opacity: 0; height: 0; margin: 0; overflow: hidden; }
+  .reveal { transition: opacity 1.4s ease .6s, transform 1.4s ease .6s; }
+  .js:not(.on) .reveal { opacity: 0; transform: translateY(14px); visibility: hidden; }
+  .eyebrow { margin: 1.2rem 0 0; font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--amber); }
+  h1 { margin: .1rem 0 0; font-family: var(--serif); font-weight: 600; font-size: clamp(3rem, 14vw, 5.4rem); line-height: 1.05; text-shadow: 0 0 40px rgba(255,190,100,.35); }
+  .sub { margin: .8rem auto 1.4rem; max-width: 24rem; color: var(--soft); font-size: 1.25rem; }
+  .cue { color: var(--ink); font-weight: 700; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+
+  .section { padding: clamp(44px, 8vw, 80px) 22px; }
+  .inner { max-width: 34rem; margin: 0 auto; }
+  h2 { margin: 0 0 1rem; font-family: var(--serif); font-weight: 600; font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.25; text-wrap: balance; }
+  .note { padding: 1.4rem 1.3rem; border: 1.5px solid var(--line); border-radius: 22px; background: var(--card); margin: 0 0 18px; }
+  .note h3 { margin: 0 0 .4rem; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.2rem; color: var(--amber); }
+  .note p { margin: 0 0 .9em; }
+  .note p:last-child { margin: 0; }
+
+  .heavy label { display: block; margin: 0 0 .5rem; font-weight: 700; }
+  .range { width: 100%; accent-color: var(--amber); height: 32px; cursor: pointer; }
+  .ends { display: flex; justify-content: space-between; color: var(--soft); font-size: .95rem; }
+  .out { min-height: 4.2em; margin: .9rem 0 0; font-family: var(--serif); font-style: italic; font-size: 1.2rem; line-height: 1.55; color: var(--amber); }
+  .q { margin: 1.4rem 0 .7rem; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { appearance: none; font: inherit; font-weight: 600; font-size: 1rem; line-height: 1.3; padding: .55em 1.1em; border-radius: 999px; cursor: pointer; background: transparent; color: var(--ink); border: 2px solid var(--line); }
+  .chip:hover, .chip[aria-pressed="true"] { background: var(--amber); color: #2A1A05; border-color: var(--amber); }
+  .reply { min-height: 3.6em; margin: 1rem 0 0; }
+
+  .copybox { display: none; margin-top: 1.3rem; padding: 1.1rem; border: 2px dashed var(--amber); border-radius: 20px; }
+  .copybox.show { display: block; }
+  .copybox h3 { margin: 0 0 .3rem; font-family: var(--serif); font-size: 1.2rem; }
+  .copybox p { margin: 0 0 .8rem; color: var(--soft); font-size: 1rem; line-height: 1.6; }
+  .copytxt { padding: .8rem 1rem; border-radius: 14px; background: rgba(255,255,255,.08); color: var(--ink) !important; font-weight: 600; user-select: all; -webkit-user-select: all; }
+  .btn { appearance: none; font: inherit; font-weight: 700; padding: .65em 1.4em; border: 0; border-radius: 999px; cursor: pointer; background: var(--amber); color: #2A1A05; }
+  .done { margin-left: .6rem; color: var(--soft); font-weight: 600; }
+
+  .do { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .do li { display: flex; gap: 14px; align-items: flex-start; padding: 1rem 1.1rem; border: 1.5px solid var(--line); border-radius: 20px; background: var(--card); line-height: 1.55; }
+  .do li span:first-child { font-size: 1.6rem; line-height: 1.2; }
+  .do b { display: block; font-family: var(--serif); font-size: 1.1rem; }
+
+  .finale { text-align: center; }
+  .finale p { margin: 0 0 1.1em; font-size: 1.25rem; }
+  .sign { color: var(--soft); }
+  .sign strong { display: block; font-family: var(--serif); font-size: 2rem; color: var(--ink); line-height: 1.3; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: .001ms !important; transition-delay: 0ms !important; animation-duration: .001ms !important; }
+  }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<main class="desk">
-  <p class="tag">Good afternoon ☀️</p>
-  <article class="letter">
-    <p class="date">December 7, 2026</p>
-    <p class="dear">Dear <span data-to>Khushi</span>,</p>
+<div class="glow-bg" aria-hidden="true"></div>
+<div class="page">
+<header class="hero">
+  <button class="lamp-btn" id="lampBtn" type="button" aria-label="Turn on the lamp">
+    <svg class="lamp" viewBox="0 0 200 260" aria-hidden="true" focusable="false">
+      <defs><radialGradient id="hg" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#FFD58A" stop-opacity=".75"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>
+      <circle class="halo" cx="100" cy="90" r="130" fill="url(#hg)"/>
+      <path class="shade" d="M52 40h96l26 86H26z"/>
+      <path d="M52 40h96" stroke="rgba(255,255,255,.25)" stroke-width="3" stroke-linecap="round"/>
+      <circle class="bulb" cx="100" cy="126" r="12"/>
+      <rect x="95" y="132" width="10" height="70" rx="5" fill="#8C7A8A"/>
+      <ellipse cx="100" cy="226" rx="48" ry="12" fill="#6A5668"/>
+      <rect x="52" y="208" width="96" height="18" rx="9" fill="#7B677A"/>
+    </svg>
+  </button>
+  <p class="tap">Tap the lamp, Khushi</p>
+  <div class="reveal">
+    <p class="eyebrow">For <span data-to>Khushi</span></p>
+    <h1>I noticed.</h1>
+    <p class="sub">Not to pry. Just because I care about you.</p>
+    <a class="cue" href="#say">Read what I want to say</a>
+  </div>
+</header>
 
-    <p>Good afternoon! I wanted to check on you properly, so I’m writing you this letter instead of a quick text.</p>
+<main>
+  <section class="section" id="say" aria-labelledby="t1">
+    <div class="inner">
+      <h2 id="t1">What I wanted to tell you</h2>
+      <div class="note">
+        <h3>What I noticed</h3>
+        <p>When we talk, you sound a little different lately. A bit quieter, a bit more tired. You told me it’s the work, and I believe you. That load is real, and I know how much you’re handling.</p>
+        <p>But somewhere inside, I felt there might be a little more to it. And honestly, I didn’t like the thought of you carrying something quietly, all by yourself.</p>
+      </div>
+      <div class="note">
+        <h3>What I’m not going to do</h3>
+        <p>I’m not going to push you, or ask you to explain. You don’t owe me a reason. Whether it’s only work, or work and something else, or nothing you can even put a name to, all of it is okay with me.</p>
+      </div>
+      <div class="note">
+        <h3>What I’m asking</h3>
+        <p>Just one thing: please don’t pretend to be okay with me. With me you can be tired, or quiet, or messy, or not okay at all. You’ll never have to act fine in front of me.</p>
+      </div>
+    </div>
+  </section>
 
-    <p>First things first: <span class="key">are you okay now? Is everything alright?</span> You weren’t okay for a while, and I noticed. You don’t have to explain, and you don’t have to pretend with me. If you’re feeling better, I’m so glad. If you’re not there yet, that’s alright too.</p>
+  <section class="section" aria-labelledby="t2">
+    <div class="inner heavy">
+      <h2 id="t2">How heavy is today?</h2>
+      <label for="rng">Slide to where it feels right. Nobody is judging.</label>
+      <input class="range" id="rng" type="range" min="1" max="5" value="3">
+      <div class="ends" aria-hidden="true"><span>A little</span><span>Too much</span></div>
+      <p class="out" id="out" aria-live="polite"></p>
 
-    <p>I want you to know how I see you. You work harder than you ever give yourself credit for. You show up on the long days, the tired days, the days when nobody is clapping, and that is real strength, even when it doesn’t feel like it.</p>
+      <p class="q" id="qq">And what’s making it heavy?</p>
+      <div class="chips" id="chips" role="group" aria-labelledby="qq"></div>
+      <p class="reply" id="reply" aria-live="polite"></p>
 
-    <p>A bad phase is not a bad life. This heavy chapter doesn’t get to write your whole story. You have survived every hard day you’ve ever had, and your record so far is one hundred percent.</p>
+      <div class="copybox" id="copybox">
+        <h3>Want to tell me this?</h3>
+        <p>Copy it, paste it in our chat, and change it however you like. You don’t have to say anything more.</p>
+        <p class="copytxt" id="copytxt"></p>
+        <button class="btn" id="copyBtn" type="button">Copy my answer</button><span class="done" id="done" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
 
-    <p>So here’s what I want from you. Rest when you need to. Celebrate the small wins. Forgive yourself for the days you couldn’t do it all. And when the world gets loud, remember that you are enough, exactly as you are, and capable of far more than you think.</p>
+  <section class="section" aria-labelledby="t3">
+    <div class="inner">
+      <h2 id="t3">What I can do for you</h2>
+      <ul class="do">
+        <li><span aria-hidden="true">👂</span><span><b>Just listen</b>No fixing, no advice, unless you ask for it.</span></li>
+        <li><span aria-hidden="true">😂</span><span><b>Distract you</b>Memes, nonsense, random stories, whatever helps you breathe.</span></li>
+        <li><span aria-hidden="true">📞</span><span><b>Stay on a call</b>Even in silence. You don’t have to talk.</span></li>
+        <li><span aria-hidden="true">🤝</span><span><b>Help with the load</b>If work is piling up, tell me. We’ll break it down together.</span></li>
+      </ul>
+    </div>
+  </section>
 
-    <p><span class="key">I am there for you.</span> Anything on your mind, big or small, you can tell me, at any hour, with zero judgment. And if you don’t feel like talking, we can just sit quietly, watch something silly, or eat something delicious. Your call.</p>
-
-    <p>I’m so proud of you, and I believe in you. Always.</p>
-
-    <p class="sign">Your best friend,<strong data-from>R 🐒</strong></p>
-
-    <p class="ps">P.S. a little something for you:</p>
-    <p class="sher">Even the longest night gives way to light,<br>and every aching heart will find its flight.<br>You’re never alone, so lean on me,<br>I’m here for you, as steady as can be.</p>
-  </article>
+  <section class="section finale" aria-labelledby="t4">
+    <div class="inner">
+      <h2 id="t4">One last thing</h2>
+      <p>I don’t like seeing you not fine, and I’m not going anywhere. If I’m slow to reply because of office, just call me directly, anytime.</p>
+      <p class="sign">Always on your side,<strong data-from>R 🐒</strong></p>
+    </div>
+  </section>
 </main>
+</div>
+
 <script>
+(() => {
   // Names: change these here
   const TO_NAME = "Khushi", FROM_NAME = "R 🐒";
+
+  const root = document.documentElement;
   document.querySelectorAll('[data-to]').forEach(e => e.textContent = TO_NAME);
   document.querySelectorAll('[data-from]').forEach(e => e.textContent = FROM_NAME);
-  document.title = `A Letter for ${TO_NAME}`;
+  document.title = `I noticed, ${TO_NAME}`;
+
+  const lamp = document.getElementById('lampBtn');
+  lamp.addEventListener('click', () => {
+    root.classList.add('on');
+    lamp.setAttribute('aria-label', 'The lamp is on');
+  });
+
+  const levels = [
+    'A light day. I’m glad. 🤍',
+    'A little heavy, then. Be gentle with yourself today.',
+    'That’s quite a lot. You don’t have to carry all of it alone.',
+    'That sounds really heavy. Please let me help, even if it’s only by listening.',
+    'I’m so sorry it’s this much. Please call me. We don’t even have to talk, I’ll just be there.'
+  ];
+  const opts = [
+    { c: 'Mostly work', r: 'Then let’s make work lighter where we can. Tell me what’s piling up, and I’ll help you break it down, or just vent with you.', s: 'It’s mostly work.' },
+    { c: 'Work and something else', r: 'Thank you for being honest. You don’t have to tell me the rest now. I’m listening whenever you’re ready.', s: 'It’s work, and also something else.' },
+    { c: 'Something else', r: 'I’m sorry. That’s heavy to hold alone. I won’t push, but I’m here, and I’m on your side.', s: 'It’s something else, not just work.' },
+    { c: 'I’m not sure', r: 'That’s okay. Sometimes it’s all tangled up and doesn’t have a name yet. We can figure it out slowly, or not at all.', s: 'I’m not sure what it is yet.' },
+    { c: 'I’d rather not say', r: 'Completely fine. No explanation needed, ever. I’m still here.', s: 'I’d rather not say right now.' }
+  ];
+
+  const rng = document.getElementById('rng'), out = document.getElementById('out');
+  const chips = document.getElementById('chips'), reply = document.getElementById('reply');
+  const box = document.getElementById('copybox'), txt = document.getElementById('copytxt'), done = document.getElementById('done');
+  let level = 3, pick = null;
+
+  function refresh() {
+    out.textContent = levels[level - 1];
+    box.classList.add('show');
+    txt.textContent = `Today feels ${level} out of 5 on heaviness.` + (pick ? ' ' + pick.s : '');
+    done.textContent = '';
+  }
+  rng.addEventListener('input', () => { level = +rng.value; refresh(); });
+  out.textContent = levels[level - 1];
+
+  opts.forEach(o => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = o.c; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => {
+      chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      pick = o; reply.textContent = o.r; refresh();
+    });
+    chips.appendChild(b);
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(txt.textContent); done.textContent = 'Copied. Paste it in our chat 🤍'; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(txt);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      done.textContent = 'Selected. Please copy it 🤍';
+    }
+  });
+})();
 </script>
 </body>
 </html>
