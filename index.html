@@ -3,77 +3,349 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Happy Best Friend Day, Khushi</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<title>Merry Christmas, Khushi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fraunces:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eaf2ff;--paper:#fff;--ink:#232b4a;--a:#e4578b;--b:#3f7fd9;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#171c33;--paper:#222946;--ink:#eef0ff;--a:#ff86b3;--b:#82b4ff;color-scheme:dark}}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.75 Nunito,sans-serif;padding:32px 18px 60px}
-main{max-width:560px;margin:auto}
-h1,h2{font-family:Fraunces,serif;font-weight:500;line-height:1.2;text-align:center}
-h1{font-size:2.3rem}h2{font-size:1.5rem;margin-bottom:14px}
-.center{text-align:center}
-svg{width:100%;height:150px;overflow:visible}
-path{fill:none;stroke-width:6;stroke-linecap:round;transition:transform 1.4s ease}
-.l{stroke:var(--a);transform:translateX(-28px)}.r{stroke:var(--b);transform:translateX(28px)}
-.tied .l,.tied .r{transform:none}
-button{font:700 1rem Nunito,sans-serif;background:var(--a);color:var(--bg);border:0;border-radius:30px;padding:13px 24px;cursor:pointer}
-button:focus-visible{outline:3px solid var(--b);outline-offset:3px}
-section{background:var(--paper);border-radius:18px;padding:26px 22px;margin-top:28px}
-p+p{margin-top:14px}
-#reply{min-height:2em;margin-top:14px;font-weight:700}
-@media(prefers-reduced-motion:reduce){path{transition:none}}
+  :root {
+    color-scheme: dark;
+    --bg1: #07131F; --bg2: #0F3A36;
+    --ink: #FDF3E4; --soft: #BFD3D0;
+    --gold: #FFD27A; --red: #FF5D6C;
+    --card: rgba(255,255,255,.07); --line: rgba(255,210,122,.3);
+    --focus: #FFFFFF;
+    --fest: "Mountains of Christmas", "Fraunces", Georgia, serif;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --body: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --hand: "Caveat", "Comic Sans MS", cursive;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { background: var(--bg1); scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 1.15rem; line-height: 1.75; overflow-x: hidden;
+    background: linear-gradient(var(--bg1), var(--bg2)) fixed; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+  #snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .warm { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 2.5s ease;
+    background: radial-gradient(55% 40% at 50% 38%, rgba(255,190,100,.22), transparent 72%); }
+  .on-all .warm { opacity: 1; }
+  .page { position: relative; z-index: 1; }
+  .fl { position: fixed; top: -30px; z-index: 50; pointer-events: none; font-size: 1.5rem; animation: drop 4.5s ease-in forwards; }
+  @keyframes drop { to { transform: translate(var(--dx, 0), 110vh) rotate(260deg); opacity: .3; } }
+
+  .top { text-align: center; padding: 34px 20px 0; }
+  .top .eyebrow { margin: 0; font-family: var(--hand); font-size: 1.7rem; color: var(--gold); line-height: 1.2; }
+  h1 { margin: .1rem 0 0; font-family: var(--fest); font-weight: 700; font-size: clamp(2.6rem, 12vw, 4.6rem); line-height: 1.05; color: #FFF3DA; text-shadow: 0 0 30px rgba(255,190,100,.35); text-wrap: balance; }
+
+  /* Tree */
+  .tree { position: relative; width: min(100vw, 640px); margin: 0 auto; aspect-ratio: 500 / 720; }
+  .tree-btn { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 30px; -webkit-tap-highlight-color: transparent; }
+  .tree svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .bulb { fill: #34463B; transition: fill .5s ease var(--dl, 0s); }
+  .glow { opacity: 0; transition: opacity .6s ease var(--dl, 0s); }
+  .on .bulb { fill: var(--c); }
+  .on .glow { opacity: .9; animation: tw 1.8s ease-in-out infinite; animation-delay: calc(var(--dl, 0s) + 1.4s); }
+  @keyframes tw { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+  .starglow { opacity: 0; transition: opacity 1.4s ease 1.6s; }
+  .on .starglow { opacity: 1; animation: pulse 2.6s ease-in-out infinite 3s; }
+  @keyframes pulse { 50% { opacity: .55; } }
+  .star { fill: #B89B4A; transition: fill 1.2s ease 1.6s; }
+  .on .star { fill: #FFE07A; }
+  .tinsel { opacity: .9; }
+
+  .orn { position: absolute; z-index: 3; width: max(6.6%, 28px); aspect-ratio: 1; margin: calc(max(6.6%, 28px) / -2) 0 0 calc(max(6.6%, 28px) / -2); padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    background: radial-gradient(circle at 32% 30%, #fff 0 8%, var(--c1) 22%, var(--c2) 78%); box-shadow: 0 3px 6px rgba(0,0,0,.45); transition: transform .25s; }
+  .orn::before { content: ""; position: absolute; left: 50%; top: -4px; width: 8px; height: 5px; margin-left: -4px; background: #C9A24B; border-radius: 2px; }
+  .orn::after { content: ""; position: absolute; inset: -9px; }
+  .orn:hover, .orn:active { transform: scale(1.18); }
+  .on .orn { box-shadow: 0 0 14px 2px var(--c1), 0 3px 6px rgba(0,0,0,.4); }
+
+  .cap { min-height: 3.6em; margin: .4rem auto 0; max-width: 28rem; padding: 0 20px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.45; color: var(--gold); display: grid; place-items: center; text-wrap: balance; }
+
+  .section { padding: 36px 20px 20px; }
+  .inner { max-width: 34rem; margin: 0 auto; }
+  .note { background: var(--card); border: 1.5px solid var(--line); border-radius: 28px; padding: 1.8rem 1.5rem; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .note .hi { font-family: var(--hand); font-weight: 700; font-size: 2.1rem; line-height: 1.2; color: var(--gold); margin: 0 0 .6rem; }
+  .note p { margin: 0 0 1em; }
+  .note p:last-child { margin: 0; }
+  h2 { margin: 0 0 .4rem; font-family: var(--fest); font-weight: 700; font-size: clamp(1.9rem, 7vw, 2.6rem); line-height: 1.1; text-align: center; color: #FFF3DA; }
+  .lead { margin: 0 0 1.1rem; text-align: center; color: var(--soft); font-size: 1.05rem; }
+
+  .wishes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .wish { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; font-size: 1.1rem; line-height: 1.45; color: var(--ink); cursor: pointer; padding: .85rem 1.1rem; border-radius: 20px; background: var(--card); border: 1.5px solid var(--line); }
+  .wish .s { flex: none; font-size: 1.5rem; transition: transform .4s; }
+  .wish .g { display: none; margin-left: auto; flex: none; font-size: .85rem; font-weight: 700; color: #07311F; background: #7CF0A8; border-radius: 999px; padding: .1em .7em; }
+  .wish[aria-pressed="true"] { border-color: #7CF0A8; background: rgba(124,240,168,.1); }
+  .wish[aria-pressed="true"] .s { transform: rotate(72deg) scale(1.25); }
+  .wish[aria-pressed="true"] .g { display: inline-block; }
+  .allmsg { min-height: 2em; margin: 1rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--gold); }
+
+  .fin { text-align: center; padding: 28px 20px 64px; }
+  .sign { margin: 0; font-family: var(--hand); font-size: 1.8rem; color: var(--gold); line-height: 1.2; }
+  .sign strong { display: block; font-size: 2.4rem; color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0ms !important; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Happy Best Friend Day, Khushi</h1>
-  <svg id="thread" viewBox="0 0 320 150" role="img" aria-label="Two threads coming together">
-    <path class="l" d="M0 75 C60 20 100 130 160 75 C180 55 205 60 200 80"/>
-    <path class="r" d="M320 75 C260 130 220 20 160 75 C140 95 115 90 120 70"/>
-  </svg>
-  <p class="center"><button id="tie">Tap to bring our threads closer</button></p>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="warm" aria-hidden="true"></div>
 
-  <section>
-    <h2>My best friend</h2>
-    <p>Khushi, today is a good day to say what I usually don't: having you as my best friend is one of the nicest things in my life.</p>
-    <p>You're the person I want to tell things to first, good news, bad days and completely useless thoughts. With you I don't have to act or think twice. I can just be myself.</p>
-    <p>You've listened to me, made me laugh, and made ordinary days feel less ordinary. Maybe you never noticed how much that meant, but I did.</p>
-    <p>And being your best friend isn't only for the fun days. I want to be there for the quiet, confusing and heavy ones too.</p>
+<div class="page">
+  <header class="top">
+    <p class="eyebrow">For <span data-to>Khushi</span></p>
+    <h1>Merry Christmas</h1>
+  </header>
+
+  <div class="tree" id="tree">
+    <button class="tree-btn" id="treeBtn" type="button" aria-pressed="false" aria-label="Light up the Christmas tree">
+      <svg id="svg" viewBox="0 0 500 720" aria-hidden="true" focusable="false"></svg>
+    </button>
+  </div>
+  <p class="cap" id="cap" aria-live="polite">Tap the tree to light it up ✨</p>
+
+  <section class="section" aria-label="A note for you">
+    <div class="inner">
+      <div class="note">
+        <p class="hi">Dear <span data-to>Khushi</span>,</p>
+        <p>Merry Christmas! 🎄</p>
+        <p>This year you worked so hard, and you carried more than you showed anyone. I hope this Christmas is gentle with you, and that you get to rest, smile, and feel completely loved.</p>
+        <p>I wished upon every light on that tree for you. So whatever you want, big or small, I hope it finds its way to you. Below are my wishes. Tap each one and let it come true. ✨</p>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>I miss your good mornings</h2>
-    <p>You used to say good morning and good night. Now even those don't come, and I don't know what happened.</p>
-    <p>When you talk to someone every day and it suddenly stops, it hurts. It feels like being ignored, and I keep wondering if I did something wrong.</p>
-    <p>I don't want to fight, and I don't want to force you. Just talk to me a little. Even a "hmm, I'm okay" or "I need time" is better than guessing.</p>
+  <section class="section" aria-labelledby="t1">
+    <div class="inner">
+      <h2 id="t1">Your wish list</h2>
+      <p class="lead">Tap a wish to grant it.</p>
+      <ul class="wishes" id="wishes"></ul>
+      <p class="allmsg" id="allmsg" aria-live="polite"></p>
+    </div>
   </section>
 
-  <section>
-    <h2>Something I couldn't say out loud</h2>
-    <p>It's been around 10 or 15 days since we really talked, the way we used to. And something between us feels different.</p>
-    <p>I'm not good at showing this, but honestly, I'm scared. I'm scared of losing you.</p>
-    <p>You are so important to me. I can't even express how much. Whatever words I write here feel smaller than what I actually feel.</p>
-    <p>I miss the random messages, the silly talks, and telling you small things that don't even matter. My day has them, and I still want to share them with you.</p>
-    <p>I'm not blaming you. Maybe you're tired, or going through something. Or maybe I did something that hurt you without realising it. If I did, I really want to know, and I'll listen without arguing.</p>
-    <p>If you need space, that's okay. I just didn't want to stay quiet and let you think it doesn't matter to me. You matter to me, a lot.</p>
-    <p>Where is the old Arpita? I still miss her, and I think I'll keep missing her. Can she come back again, the earlier one? Only if she wants to. I'd just love to see her.</p>
-    <p class="center">Your maybe earlier best friend,<br>R 🐒</p>
+  <section class="fin">
+    <p class="sign">With all my love, and a very Merry Christmas,<strong data-from>R 🐒</strong></p>
   </section>
+</div>
 
-  <section class="center">
-    <h2>Only if you want to answer</h2>
-    <p><button data-m="Thank you for telling me. Take your time, I'm here.">I need some time</button></p>
-    <p><button data-m="I'm ready to listen, whenever you are. Just call me.">Let's talk</button></p>
-    <p><button data-m="I'm really glad. I missed you too. 🤍">I miss you too</button></p>
-    <p id="reply" aria-live="polite"></p>
-  </section>
-</main>
 <script>
-const thread=document.getElementById('thread'),reply=document.getElementById('reply');
-document.getElementById('tie').onclick=e=>{thread.classList.add('tied');e.target.textContent="Still tied, from my side 🤍"};
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{reply.textContent=b.dataset.m+" (Send me a message too, so I know.)"});
+(() => {
+  // Names: change these here
+  const TO_NAME = "Khushi", FROM_NAME = "R 🐒";
+
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-to]').forEach(e => e.textContent = TO_NAME);
+  document.querySelectorAll('[data-from]').forEach(e => e.textContent = FROM_NAME);
+  document.title = `Merry Christmas, ${TO_NAME}`;
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.getElementById('svg');
+  const el = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+  let seed = 11;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const colors = ['#FF4D5E', '#FFC857', '#5AB0FF', '#FF8FD0', '#FFF2C4', '#7CF0A8'];
+
+  /* defs */
+  const defs = el('defs', {});
+  const lg = (id, stops, x2, y2) => { const g = el('linearGradient', { id, x1: 0, y1: 0, x2, y2 }, defs); stops.forEach(s => el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] === undefined ? 1 : s[2] }, g)); };
+  lg('gT', [[0, '#2F9A5B'], [.5, '#1D6D41'], [1, '#0D4A2A']], 1, 0);
+  lg('gS', [[0, '#000', 0], [1, '#001A0B', .5]], 0, 1);
+  lg('gTr', [[0, '#6B4528'], [.5, '#4D311C'], [1, '#33200F']], 1, 0);
+  colors.forEach((c, i) => { const g = el('radialGradient', { id: 'gl' + i }, defs); el('stop', { offset: 0, 'stop-color': c, 'stop-opacity': .95 }, g); el('stop', { offset: 1, 'stop-color': c, 'stop-opacity': 0 }, g); });
+  const sg = el('radialGradient', { id: 'sgl' }, defs); el('stop', { offset: 0, 'stop-color': '#FFE9A0', 'stop-opacity': .95 }, sg); el('stop', { offset: 1, 'stop-color': '#FFD27A', 'stop-opacity': 0 }, sg);
+
+  /* ground, trunk, gifts */
+  el('ellipse', { cx: 250, cy: 696, rx: 262, ry: 26, fill: '#E6F1FB' });
+  el('ellipse', { cx: 250, cy: 692, rx: 120, ry: 12, fill: 'rgba(0,30,60,.25)' });
+  el('rect', { x: 226, y: 620, width: 48, height: 74, fill: 'url(#gTr)', rx: 3 });
+
+  const tiers = [
+    { yTop: 70, yBot: 220, hw: 82 }, { yTop: 150, yBot: 322, hw: 122 }, { yTop: 236, yBot: 432, hw: 162 },
+    { yTop: 330, yBot: 548, hw: 202 }, { yTop: 440, yBot: 644, hw: 238 }
+  ];
+  const hwAt = (t, y) => t.hw * Math.max(0, Math.min(1, (y - t.yTop) / (t.yBot - t.yTop)));
+
+  [4, 3, 2, 1, 0].forEach(idx => {
+    const t = tiers[idx], n = 7, L = [];
+    for (let k = 1; k <= n; k++) {
+      const f = k / n, bx = 250 - t.hw * f, by = t.yTop + (t.yBot - t.yTop) * f;
+      L.push({ x: bx + t.hw * .17, y: by - (t.yBot - t.yTop) * .06, tip: false });
+      L.push({ x: bx - 2 - rnd() * 10, y: by + 6 + rnd() * 8, tip: true });
+    }
+    const last = L[L.length - 1];
+    let d = `M250 ${t.yTop}` + L.map(p => `L${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('');
+    d += `Q250 ${t.yBot - 26} ${(500 - last.x).toFixed(1)} ${last.y.toFixed(1)}`;
+    for (let i = L.length - 2; i >= 0; i--) d += `L${(500 - L[i].x).toFixed(1)} ${L[i].y.toFixed(1)}`;
+    d += 'Z';
+    const cp = el('clipPath', { id: 'cp' + idx }, defs); el('path', { d }, cp);
+    el('path', { d, fill: 'url(#gT)' });
+    const g = el('g', { 'clip-path': `url(#cp${idx})` });
+    for (let i = 0; i < 360; i++) {
+      const y = t.yTop + rnd() * (t.yBot - t.yTop), m = hwAt(t, y) + 12;
+      const x = 250 + (rnd() * 2 - 1) * m, s = x < 250 ? -1 : 1;
+      el('line', { x1: x.toFixed(1), y1: y.toFixed(1), x2: (x + s * (6 + rnd() * 9)).toFixed(1), y2: (y + 8 + rnd() * 8).toFixed(1), stroke: ['#0B3820', '#1F7A46', '#34A262', '#0F4A2C'][Math.floor(rnd() * 4)], 'stroke-width': 1.7, 'stroke-linecap': 'round', opacity: .55 }, g);
+    }
+    el('rect', { x: 0, y: t.yTop, width: 500, height: t.yBot - t.yTop + 10, fill: 'url(#gS)' }, g);
+    L.filter(p => p.tip).forEach(p => {
+      if (rnd() < .65) {
+        el('ellipse', { cx: (p.x + 5).toFixed(1), cy: (p.y - 3).toFixed(1), rx: 8, ry: 3, fill: '#F4FAFF', opacity: .92 });
+        el('ellipse', { cx: (500 - p.x - 5).toFixed(1), cy: (p.y - 3).toFixed(1), rx: 8, ry: 3, fill: '#F4FAFF', opacity: .92 });
+      }
+    });
+  });
+
+  /* gifts */
+  const gift = (x, y, w, h, c1, c2) => {
+    el('rect', { x, y, width: w, height: h, fill: c1, rx: 3 });
+    el('rect', { x: x + w / 2 - 4, y, width: 8, height: h, fill: c2 });
+    el('rect', { x, y: y + h * .38, width: w, height: 8, fill: c2 });
+    el('circle', { cx: x + w / 2 - 8, cy: y - 3, r: 7, fill: c2 }); el('circle', { cx: x + w / 2 + 8, cy: y - 3, r: 7, fill: c2 });
+  };
+  gift(64, 648, 70, 48, '#D6384B', '#FFD27A'); gift(376, 658, 62, 40, '#2F7FD3', '#FFF2C4'); gift(142, 668, 44, 30, '#7B4BC9', '#FFC857'); gift(322, 672, 40, 26, '#1F9A6B', '#FF8FD0');
+
+  /* swags: wire + tinsel + bulbs */
+  const bulbs = [];
+  const swags = [[0, .55], [1, .42], [1, .84], [2, .4], [2, .8], [3, .38], [3, .74], [4, .36], [4, .7]];
+  swags.forEach(([ti, f], si) => {
+    const t = tiers[ti], yb = t.yTop + (t.yBot - t.yTop) * f, hw = hwAt(t, yb) * .88;
+    const pts = []; const N = 22;
+    for (let k = 0; k <= N; k++) { const u = k / N; pts.push([250 - hw + 2 * hw * u, yb + 20 * (1 - Math.pow(2 * u - 1, 2))]); }
+    const pd = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
+    el('path', { d: pd, fill: 'none', stroke: '#0D1F15', 'stroke-width': 1.6 });
+    const ty = pts.map(p => [p[0], p[1] + 9]);
+    el('path', { class: 'tinsel', d: 'M' + ty.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), fill: 'none', stroke: '#F2C45A', 'stroke-width': 3, 'stroke-dasharray': '1.5 3.5', 'stroke-linecap': 'round' });
+    const cnt = Math.max(5, Math.round(hw / 12));
+    for (let k = 0; k < cnt; k++) {
+      const u = (k + .5) / cnt, x = 250 - hw + 2 * hw * u, y = yb + 20 * (1 - Math.pow(2 * u - 1, 2)) + 3;
+      bulbs.push({ x, y, ci: (k + si) % colors.length });
+    }
+  });
+  bulbs.sort((a, b) => b.y - a.y).forEach((b, i) => {
+    const dl = (i * 0.035).toFixed(2) + 's';
+    const g = el('g', { style: `--c:${colors[b.ci]};--dl:${dl}` });
+    el('circle', { class: 'glow', cx: b.x.toFixed(1), cy: b.y.toFixed(1), r: 15, fill: `url(#gl${b.ci})` }, g);
+    el('ellipse', { class: 'bulb', cx: b.x.toFixed(1), cy: b.y.toFixed(1), rx: 4.6, ry: 6, stroke: 'rgba(0,0,0,.35)', 'stroke-width': .8 }, g);
+  });
+
+  /* star */
+  const sp = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 11 : 27, a = -Math.PI / 2 + i * Math.PI / 5; sp.push((250 + Math.cos(a) * r).toFixed(1) + ',' + (54 + Math.sin(a) * r).toFixed(1)); }
+  el('circle', { class: 'starglow', cx: 250, cy: 54, r: 70, fill: 'url(#sgl)' });
+  el('polygon', { class: 'star', points: sp.join(' '), stroke: '#C9962A', 'stroke-width': 2, 'stroke-linejoin': 'round' });
+
+  /* ornaments (HTML buttons) */
+  const tree = document.getElementById('tree'), cap = document.getElementById('cap');
+  const wishes = [
+    'May you get everything you wish for.',
+    'May your hard work turn into the life you dream of.',
+    'May your heart feel lighter every single day.',
+    'May you laugh more than you worry.',
+    'May the people who love you stay close.',
+    'May you rest without any guilt.',
+    'May all your quiet prayers be answered.',
+    'May you always know how loved you are.'
+  ];
+  const orn = [
+    [240, 150, '#FFE08A', '#C9962A'], [205, 255, '#FF7A88', '#B8283A'], [305, 272, '#7DBEFF', '#2562B8'], [160, 362, '#F3F6FA', '#8E9CB0'],
+    [345, 374, '#FF7A88', '#B8283A'], [255, 332, '#FFE08A', '#C9962A'], [200, 472, '#7DBEFF', '#2562B8'], [312, 484, '#FFA6DA', '#C23C8E'],
+    [140, 572, '#FF7A88', '#B8283A'], [372, 578, '#FFE08A', '#C9962A'], [255, 566, '#F3F6FA', '#8E9CB0']
+  ];
+  let wi = -1;
+  orn.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'orn';
+    b.style.left = (o[0] / 5) + '%'; b.style.top = (o[1] / 7.2) + '%';
+    b.style.setProperty('--c1', o[2]); b.style.setProperty('--c2', o[3]);
+    b.setAttribute('aria-label', 'Ornament ' + (i + 1) + ': tap for a wish');
+    b.addEventListener('click', () => {
+      if (!tree.classList.contains('on')) setLights(true);
+      wi = (wi + 1) % wishes.length;
+      cap.textContent = wishes[wi];
+    });
+    tree.appendChild(b);
+  });
+
+  /* lights */
+  const em = ['✨', '❄️', '🎄', '⭐', '🎁'];
+  function fall(n) {
+    if (reduce) return;
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span');
+      s.className = 'fl'; s.textContent = em[Math.floor(Math.random() * em.length)];
+      s.style.left = (Math.random() * 96) + 'vw';
+      s.style.setProperty('--dx', (Math.random() * 100 - 50) + 'px');
+      s.style.animationDelay = (Math.random() * .8) + 's';
+      s.style.animationDuration = (3.5 + Math.random() * 2.5) + 's';
+      s.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 7500);
+    }
+  }
+  const btn = document.getElementById('treeBtn');
+  function setLights(on) {
+    tree.classList.toggle('on', on);
+    root.classList.toggle('on-all', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.setAttribute('aria-label', on ? 'Switch the tree lights off' : 'Light up the Christmas tree');
+    cap.textContent = on ? `Merry Christmas, ${TO_NAME}! 🎄 Now tap the ornaments for wishes.` : 'Tap the tree to light it up ✨';
+    if (on) fall(16);
+  }
+  btn.addEventListener('click', () => setLights(!tree.classList.contains('on')));
+
+  /* wish list */
+  const list = document.getElementById('wishes'), allmsg = document.getElementById('allmsg');
+  const mine = [
+    'May you get everything you wish for, big or small.',
+    'May your hard work turn into everything you dream of.',
+    'May the heavy days grow lighter, and the good ones stay longer.',
+    'May you laugh a little more every day, and worry a little less.',
+    'May the people you love always stay close to you.',
+    'May you always know how loved you are.'
+  ];
+  mine.forEach(w => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'wish'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="s" aria-hidden="true">⭐</span><span></span><span class="g">granted</span>';
+    b.children[1].textContent = w;
+    b.addEventListener('click', () => {
+      const on = b.getAttribute('aria-pressed') === 'true';
+      b.setAttribute('aria-pressed', String(!on));
+      const n = [...list.querySelectorAll('.wish')].filter(x => x.getAttribute('aria-pressed') === 'true').length;
+      if (!on) fall(6);
+      if (n === mine.length) { allmsg.textContent = 'Every wish granted. Merry Christmas! 🎁'; fall(24); } else allmsg.textContent = '';
+    });
+    li.appendChild(b); list.appendChild(li);
+  });
+
+  /* snow */
+  const cv = document.getElementById('snow'), cx = cv.getContext('2d');
+  let W = 0, H = 0, flakes = [];
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d); cx.setTransform(d, 0, 0, d, 0, 0);
+    flakes = Array.from({ length: Math.round(W * H / 9000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2.2, v: .3 + Math.random() * .9, p: Math.random() * 6.28 }));
+    if (reduce) draw(false);
+  }
+  function draw(move) {
+    cx.clearRect(0, 0, W, H); cx.fillStyle = '#fff';
+    flakes.forEach(f => {
+      if (move) { f.y += f.v; f.p += .015; f.x += Math.sin(f.p) * .35; if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; } }
+      cx.globalAlpha = .35 + f.r / 4; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.2832); cx.fill();
+    });
+    cx.globalAlpha = 1;
+  }
+  (function loop() { if (!reduce) { draw(true); requestAnimationFrame(loop); } })();
+  let lw = 0; addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; size(); } });
+  lw = innerWidth; size();
+})();
 </script>
 </body>
 </html>
